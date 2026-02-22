@@ -1,10 +1,15 @@
-import {Button} from "@/components/ui/button.tsx";
+import {AppShell} from "@/app/components/AppShell.tsx";
+import {HeaderBar} from "@/app/components/HeaderBar.tsx";
+import {QuickAddCard} from "@/app/components/QuickAddCard.tsx";
+import {TaskList} from "@/app/components/TaskList.tsx";
 
 function App() {
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center">
-            <Button>Click me</Button>
-        </div>
+        <AppShell>
+            <HeaderBar/>
+            <QuickAddCard/>
+            <TaskList/>
+        </AppShell>
     )
 }
 

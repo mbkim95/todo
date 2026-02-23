@@ -3,15 +3,15 @@ import {Button} from "@/components/ui/button";
 import {Checkbox} from "@/components/ui/checkbox";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {MoreHorizontal} from "lucide-react";
-import {Priority, PRIORITY_LABEL} from "@/app/model/Priority";
 import type {Priority as PriorityType} from "@/app/model/Priority";
+import {Priority, PRIORITY_LABEL} from "@/app/model/Priority";
 import type {Todo} from "@/app/model/Todo.tsx";
 import type {TodoList} from "@/app/model/TodoList.tsx";
 import {formatDDay} from "@/app/util/Utils.ts";
 
 function SectionHeader({title, count}: { title: string; count: number }) {
     return (
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <span className="text-xs text-muted-foreground">{count}</span>
         </div>
@@ -55,7 +55,7 @@ function TaskRow({title, priority, due}: {
 export function TaskList({list}: { list: TodoList }) {
     return (
         <section className="space-y-4">
-            {/* Controls Bar (정적) */}
+            {/* Controls Bar */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <Tabs defaultValue="all" className="w-full sm:w-auto">
                     <TabsList className="w-full sm:w-auto">
@@ -100,9 +100,6 @@ export function TaskList({list}: { list: TodoList }) {
                         {list.today.map((todo: Todo) => (
                             <TaskRow title={todo.title} priority={todo.priority} due={todo.dueDate}/>
                         ))}
-                        {/*<TaskRow title="운동 30분" priority={Priority.P2} due="Today"/>*/}
-                        {/*<TaskRow title="레이아웃 잡기 연습" priority={Priority.P1} due="Today"/>*/}
-                        {/*<TaskRow title="물 1L 마시기" priority={Priority.P2} due="Today"/>*/}
                     </div>
                 </div>
 
@@ -113,8 +110,6 @@ export function TaskList({list}: { list: TodoList }) {
                         {list.later.map((todo) => (
                             <TaskRow title={todo.title} priority={todo.priority} due={null}/>
                         ))}
-                        {/*<TaskRow title="책 20페이지 읽기" priority={Priority.P2} due={null}/>*/}
-                        {/*<TaskRow title="집 청소" priority={Priority.P1} due={null}/>*/}
                     </div>
                 </div>
             </div>

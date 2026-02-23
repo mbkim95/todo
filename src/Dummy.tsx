@@ -48,7 +48,7 @@ export const dummyTodoList: TodoList = {
             updatedAt: "2026-01-23"
         },
         {
-            id: 2,
+            id: 6,
             title: "집 청소",
             priority: Priority.P2,
             dueDate: null,

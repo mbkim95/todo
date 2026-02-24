@@ -1,8 +1,9 @@
 import {Checkbox} from "@/components/ui/checkbox.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
-import {Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
+import {Bookmark, Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
-import type {Task} from "@/app/model/Task.tsx";
+import {Priority, PRIORITY_LABEL} from "@/app/domain/entities/Priority.ts";
+import type {Task} from "@/app/view-models/Task.ts";
 
 export function TaskItem({task}: { task: Task }) {
     return (
@@ -16,24 +17,27 @@ export function TaskItem({task}: { task: Task }) {
                            className="text-[15px] font-semibold cursor-pointer group-hover:text-primary transition-colors truncate">
                         {task.title}
                     </label>
-                    <Badge variant={task.priority === 'High' ? 'destructive' : 'secondary'}
-                           className="text-[9px] h-4.5 px-1.5 uppercase tracking-wider">
-                        {task.priority}
+                    <Badge
+                        variant={task.priority === Priority.High ? 'destructive' : task.priority === Priority.Medium ? 'default' : 'secondary'}
+                        className="text-[9px] h-4.5 px-1.5 uppercase tracking-wider">
+                        {PRIORITY_LABEL[task.priority]}
                     </Badge>
                 </div>
 
                 <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Inbox className="w-3 h-3"/>
-                        {task.folder}
+                        {task.folderTitle}
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-primary font-bold">
-                        <Hash className="w-3 h-3"/>
-                        {task.tag}
-                    </div>
+                    {task.tagTitles.map((tag) => (
+                        <div className="flex items-center gap-1.5 text-xs text-primary font-bold">
+                            <Hash className="w-3 h-3"/>
+                            {tag}
+                        </div>
+                    ))}
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Calendar className="w-3.5 h-3.5"/>
-                        {task.date}
+                        {task.dateText}
                     </div>
                 </div>
             </div>
@@ -48,7 +52,14 @@ export function TaskItem({task}: { task: Task }) {
                         className="h-8 w-8 text-muted-foreground hover:text-destructive">
                     <Trash2 className="w-4 h-4"/>
                 </Button>
+
             </div>
+
+            {/* 북마크 */}
+            <Button variant="ghost" size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-primary">
+                <Bookmark className="w-4 h-4"/>
+            </Button>
         </div>
     );
 }

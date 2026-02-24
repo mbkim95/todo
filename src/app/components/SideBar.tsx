@@ -1,4 +1,4 @@
-import {CheckCircle2, Clock, Edit2, FolderPlus, LayoutGrid, MoreHorizontal, Star, Trash2} from "lucide-react";
+import {Bookmark, CheckCircle2, Clock, Edit2, FolderPlus, LayoutGrid, MoreHorizontal, Trash2} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {
     DropdownMenu,
@@ -9,8 +9,11 @@ import {
 } from "@/components/ui/dropdown-menu.tsx";
 import {ScrollArea} from "@/components/ui/scroll-area.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
+import type {Tag} from "@/app/view-models/Tag.ts";
+import type {Folder} from "@/app/view-models/Folder.ts";
+import type {Task} from "@/app/view-models/Task.ts";
 
-export function SideBar() {
+export function SideBar({folders, tags, tasks}: { folders: Folder[], tags: Tag[], tasks: Task[] }) {
     return (
         <aside className="w-72 border-r bg-card flex flex-col shadow-sm">
             <div className="p-6">
@@ -27,17 +30,21 @@ export function SideBar() {
                         <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider px-2 mb-2">Smart
                             Views</p>
                         <Button variant="secondary" className="w-full justify-between shadow-none">
-                                <span className="flex items-center gap-2 font-semibold"><LayoutGrid
-                                    className="w-4 h-4"/> 전체 할 일</span>
-                            <Badge className="bg-background">24</Badge>
+                                <span className="flex items-center gap-2 font-semibold">
+                                    <LayoutGrid className="w-4 h-4"/>
+                                    전체 할 일
+                                </span>
+                            {tasks.length}
                         </Button>
                         <Button variant="ghost"
                                 className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
-                            <Clock className="w-4 h-4"/> 오늘 마감
+                            <Clock className="w-4 h-4"/>
+                            오늘 마감
                         </Button>
                         <Button variant="ghost"
                                 className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
-                            <Star className="w-4 h-4"/> 중요
+                            <Bookmark className="w-4 h-4"/>
+                            중요
                         </Button>
                     </div>
 
@@ -51,12 +58,13 @@ export function SideBar() {
                         </div>
                         <ScrollArea className="h-55 pr-3">
                             <div className="space-y-1">
-                                {['React 학습', '사이드 프로젝트', '운동/건강'].map((folder, i) => (
-                                    <div key={i}
+
+                                {folders.map((folder) => (
+                                    <div key={folder.id}
                                          className="group flex items-center justify-between px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer transition-colors">
                                         <div className="flex items-center gap-2.5">
                                             <div className="w-2 h-2 rounded-full bg-primary/60"/>
-                                            <span className="font-medium">{folder}</span>
+                                            <span className="font-medium">{folder.title}</span>
                                         </div>
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
@@ -85,12 +93,13 @@ export function SideBar() {
                         <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider px-2">Quick
                             Tags</p>
                         <div className="flex flex-wrap gap-1.5 px-2">
-                            {['#긴급', '#기획', '#공부'].map(tag => (
-                                <Badge variant="outline" key={tag}
-                                       className="hover:bg-accent transition-colors cursor-pointer font-normal border-border">
-                                    {tag}
-                                </Badge>
-                            ))}
+                            {tags.map((tag) => (
+                                    <Badge variant="outline" key={tag.id}
+                                           className="hover:bg-accent transition-colors cursor-pointer font-normal border-border">
+                                        #{tag.title}
+                                    </Badge>
+                                )
+                            )}
                         </div>
                     </section>
                 </nav>

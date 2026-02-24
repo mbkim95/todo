@@ -7,7 +7,7 @@ export function SearchBar() {
             <Search
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground group-focus-within:text-primary transition-colors"/>
             <Input
-                placeholder="검색 (폴더, 테스크, 태그 통합 검색...)"
+                placeholder="할 일 검색"
                 className="bg-muted/50 border-input pl-11 h-11 rounded-xl focus-visible:ring-ring transition-all"
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2 hidden md:block">

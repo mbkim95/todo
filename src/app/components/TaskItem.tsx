@@ -2,7 +2,7 @@ import {Checkbox} from "@/components/ui/checkbox.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
 import {Bookmark, Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
-import {Priority, PRIORITY_LABEL} from "@/app/domain/entities/Priority.ts";
+import {Priority} from "@/app/domain/entities/Priority.ts";
 import type {Task} from "@/app/view-models/Task.ts";
 
 export function TaskItem({task}: { task: Task }) {
@@ -20,7 +20,7 @@ export function TaskItem({task}: { task: Task }) {
                     <Badge
                         variant={task.priority === Priority.High ? 'destructive' : task.priority === Priority.Medium ? 'default' : 'secondary'}
                         className="text-[9px] h-4.5 px-1.5 uppercase tracking-wider">
-                        {PRIORITY_LABEL[task.priority]}
+                        {task.priorityLabel}
                     </Badge>
                 </div>
 

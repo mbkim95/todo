@@ -22,7 +22,7 @@ export function MainLayout({tasks}: { tasks: Task[] }) {
 
                     {/* Task Card Item */}
                     {tasks.map((task) => (
-                        <TaskItem task={task}/>
+                        <TaskItem key={task.id} task={task}/>
                     ))}
                 </div>
             </ScrollArea>

@@ -9,5 +9,5 @@ export interface Task {
     folderTitle: string;
     tagTitles: string[];
     dateText: string;
-    isBookMarked: boolean;
+    isBookmarked: boolean;
 }

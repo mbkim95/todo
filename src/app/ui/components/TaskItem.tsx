@@ -1,15 +1,23 @@
-import {Checkbox} from "@/components/ui/checkbox.tsx";
-import {Badge} from "@/components/ui/badge.tsx";
+import {Checkbox} from "@/app/ui/components/ui/checkbox.tsx";
+import {Badge} from "@/app/ui/components/ui/badge.tsx";
 import {Bookmark, Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
-import {Button} from "@/components/ui/button.tsx";
+import {Button} from "@/app/ui/components/ui/button.tsx";
 import {Priority} from "@/app/domain/entities/Priority.ts";
-import type {Task} from "@/app/view-models/Task.ts";
+import type {Task} from "@/app/ui/models/Task.ts";
 
-export function TaskItem({task}: { task: Task }) {
+export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (task: Task) => void }) {
     return (
         <div key={task.id}
              className="group bg-card p-4 rounded-2xl border border-border flex items-center gap-4 hover:border-primary/50 hover:shadow-md transition-all duration-200">
-            <Checkbox id={`task-${task.id}`} className="w-5 h-5 rounded-md border-muted-foreground/30"/>
+            <Checkbox
+                id={`task-${task.id}`}
+                className="w-5 h-5 rounded-md"
+                checked={task.isDone}
+                onCheckedChange={() => {
+                    const newTask = {...task, isDone: !task.isDone};
+                    onTaskChanged(newTask);
+                }}
+            />
 
             <div className="flex-1 space-y-1.5 min-w-0">
                 <div className="flex items-center gap-3">

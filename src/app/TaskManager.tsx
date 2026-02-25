@@ -1,17 +1,9 @@
-import {SideBar} from "@/app/components/SideBar.tsx";
-import {MainLayout} from "@/app/components/MainLayout.tsx";
-import {taskSelectors} from "@/app/selectos/taskSelectors.ts";
-import {dummyFolders, dummyTags, dummyTasks} from "@/app/dummys.ts";
-import type {Task} from "@/app/view-models/Task.ts";
-import {tagSelectors} from "@/app/selectos/tagSelectors.ts";
-import type {Tag} from "@/app/view-models/Tag.ts";
-import type {Folder} from "@/app/view-models/Folder.ts";
-import {folderSelectors} from "@/app/selectos/folderSelectors.ts";
+import {SideBar} from "@/app/ui/components/SideBar.tsx";
+import {MainLayout} from "@/app/ui/components/MainLayout.tsx";
+import {useTaskManager} from "@/app/hooks/useTaskManager.ts";
 
 export function TaskManager() {
-    const folders: Folder[] = folderSelectors(dummyFolders, dummyTasks);
-    const tasks: Task[] = taskSelectors(dummyFolders, dummyTags, dummyTasks);
-    const tags: Tag[] = tagSelectors(dummyTags);
+    const {folders, tags, tasks, addTask, updateTask} = useTaskManager();
 
     return (
         <div className="flex h-screen w-full bg-background text-foreground">
@@ -20,7 +12,13 @@ export function TaskManager() {
             <SideBar folders={folders} tags={tags} tasks={tasks}/>
 
             {/* --- MAIN AREA --- */}
-            <MainLayout tasks={tasks}/>
+            <MainLayout
+                tasks={tasks}
+                folders={folders}
+                tags={tags}
+                onTaskAdded={addTask}
+                onTaskChanged={updateTask}
+            />
         </div>
     );
 }

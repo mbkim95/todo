@@ -1,5 +1,5 @@
 import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
-import type {Task} from "@/app/view-models/Task.ts";
+import type {Task} from "@/app/ui/models/Task.ts";
 import type {TagEntity} from "@/app/domain/entities/TagEntity.ts";
 import type {FolderEntity} from "@/app/domain/entities/FolderEntity.ts";
 import {PRIORITY_LABEL} from "@/app/domain/entities/Priority.ts";

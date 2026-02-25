@@ -1,17 +1,17 @@
 import {Bookmark, CheckCircle2, Clock, Edit2, FolderPlus, LayoutGrid, MoreHorizontal, Trash2} from "lucide-react";
-import {Button} from "@/components/ui/button.tsx";
+import {Button} from "@/app/ui/components/ui/button.tsx";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu.tsx";
-import {ScrollArea} from "@/components/ui/scroll-area.tsx";
-import {Badge} from "@/components/ui/badge.tsx";
-import type {Tag} from "@/app/view-models/Tag.ts";
-import type {Folder} from "@/app/view-models/Folder.ts";
-import type {Task} from "@/app/view-models/Task.ts";
+} from "@/app/ui/components/ui/dropdown-menu.tsx";
+import {ScrollArea} from "@/app/ui/components/ui/scroll-area.tsx";
+import {Badge} from "@/app/ui/components/ui/badge.tsx";
+import type {Tag} from "@/app/ui/models/Tag.ts";
+import type {Folder} from "@/app/ui/models/Folder.ts";
+import type {Task} from "@/app/ui/models/Task.ts";
 
 export function SideBar({folders, tags, tasks}: { folders: Folder[], tags: Tag[], tasks: Task[] }) {
     return (

@@ -14,6 +14,7 @@ export function folderSelectors(
     return Object.values(foldersById).map(f => ({
         id: f.id,
         title: f.title,
-        taskCount: counts[f.id] ?? 0
+        taskCount: counts[f.id] ?? 0,
+        canRemove: f.canRemove,
     }));
 }

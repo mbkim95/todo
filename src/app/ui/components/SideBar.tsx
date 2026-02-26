@@ -76,10 +76,14 @@ export function SideBar({folders, tags, tasks}: { folders: Folder[], tags: Tag[]
                                             <DropdownMenuContent align="end" className="w-32">
                                                 <DropdownMenuItem className="gap-2"><Edit2
                                                     className="w-3.5 h-3.5"/> 이름 수정</DropdownMenuItem>
-                                                <DropdownMenuSeparator/>
-                                                <DropdownMenuItem
-                                                    className="gap-2 text-destructive focus:text-destructive"><Trash2
-                                                    className="w-3.5 h-3.5"/> 삭제</DropdownMenuItem>
+                                                {folder.canRemove && (<>
+                                                    <DropdownMenuSeparator/>
+                                                    <DropdownMenuItem
+                                                        className="gap-2 text-destructive focus:text-destructive">
+                                                        <Trash2 className="w-3.5 h-3.5"/> 삭제
+                                                    </DropdownMenuItem>
+                                                </>)
+                                                }
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </div>

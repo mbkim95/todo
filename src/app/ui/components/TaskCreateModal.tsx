@@ -37,7 +37,7 @@ export function TaskCreateModal(
     },
 ) {
     const [title, setTitle] = useState("");
-    const [folderId, setFolderId] = useState("");
+    const [folderId, setFolderId] = useState(folders[0].id);
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
     const [priority, setPriority] = useState<Task["priority"]>(Priority.Medium);
     const [date, setDate] = useState(todayDate());
@@ -105,7 +105,6 @@ export function TaskCreateModal(
                         value={folderId}
                         onChange={(e) => setFolderId(e.target.value)}
                     >
-                        <option value="">폴더 선택(선택)</option>
                         {folders.map((folder) => (
                             <option key={folder.id} value={folder.id}>{folder.title}</option>
                         ))}

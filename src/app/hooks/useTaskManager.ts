@@ -6,6 +6,7 @@ import {tagSelectors} from "@/app/domain/selector/tagSelectors.ts";
 import {loadState, saveState} from "@/app/storage/stateStorage.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 import {Priority} from "@/app/domain/entities/Priority.ts";
+import {formatDateText, generateUUID} from "@/app/hooks/utils.ts";
 
 export interface CreateTaskInput {
     title: string;
@@ -13,16 +14,6 @@ export interface CreateTaskInput {
     tagIds?: string[];
     priority?: number;
     date?: string;
-}
-
-function formatDateText(iso: string): string {
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return iso;
-
-    return new Intl.DateTimeFormat("ko-KR", {
-        month: "short",
-        day: "numeric",
-    }).format(date);
 }
 
 export function useTaskManager() {
@@ -101,9 +92,7 @@ export function useTaskManager() {
         if (!title) return;
 
         setState((prev) => {
-            const id = typeof crypto !== "undefined" && "randomUUID" in crypto
-                ? crypto.randomUUID()
-                : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+            const id = generateUUID();
             const folderId = input.folderId ?? Object.keys(prev.folders)[0] ?? "";
             const nextTask = {
                 id,

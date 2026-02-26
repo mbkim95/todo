@@ -8,6 +8,8 @@ export interface Task {
     priorityLabel: string;
     folderTitle: string;
     tagTitles: string[];
+    dueDate: number,
     dateText: string;
+    createdAt: number,
     isBookmarked: boolean;
 }

@@ -7,13 +7,14 @@ import {loadState, saveState} from "@/app/storage/stateStorage.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 import {Priority} from "@/app/domain/entities/Priority.ts";
 import {formatDateText, generateUUID} from "@/app/hooks/utils.ts";
+import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
 
 export interface CreateTaskInput {
     title: string;
     folderId?: string;
     tagIds?: string[];
     priority?: number;
-    date?: string;
+    dueDate?: string;
 }
 
 export function useTaskManager() {
@@ -56,24 +57,6 @@ export function useTaskManager() {
         });
     };
 
-    const toggleTaskDone = (taskId: string) => {
-        setState((prev) => {
-            const current = prev.tasks[taskId];
-            if (!current) return prev;
-
-            return {
-                ...prev,
-                tasks: {
-                    ...prev.tasks,
-                    [taskId]: {
-                        ...current,
-                        isDone: !current.isDone,
-                    },
-                },
-            };
-        });
-    };
-
     const removeTask = (taskId: string) => {
         setState((prev) => {
             if (!prev.tasks[taskId]) return prev;
@@ -94,14 +77,15 @@ export function useTaskManager() {
         setState((prev) => {
             const id = generateUUID();
             const folderId = input.folderId ?? Object.keys(prev.folders)[0] ?? "";
-            const nextTask = {
+            const nextTask: TaskEntity = {
                 id,
                 title,
                 isDone: false,
                 priority: (input.priority ?? Priority.Medium) as Task["priority"],
                 folderId,
                 tagIds: input.tagIds ?? [],
-                date: input.date ?? new Date().toISOString(),
+                dueDate: input.dueDate ?? new Date().toISOString(),
+                createdAt: Date.now(),
                 isBookmarked: false,
             };
 
@@ -133,6 +117,5 @@ export function useTaskManager() {
         addTask,
         updateTask,
         removeTask,
-        toggleTaskDone,
     };
 }

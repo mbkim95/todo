@@ -7,6 +7,7 @@ export interface TaskEntity {
     priority: Priority,
     folderId: string,
     tagIds: string[],
-    date: string
-    isBookmarked: boolean
+    dueDate: string,
+    createdAt: number,
+    isBookmarked: boolean,
 }

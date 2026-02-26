@@ -22,7 +22,9 @@ export function taskSelectors(
         priorityLabel: PRIORITY_LABEL[task.priority],
         folderTitle: folderById[task.folderId]?.title ?? "미분류",
         tagTitles: task.tagIds.map((id) => tagById[id]?.title),
-        dateText: task.date,
+        dueDate: new Date(task.dueDate).valueOf(),
+        dateText: task.dueDate,
+        createdAt: task.createdAt,
         isBookmarked: task.isBookmarked,
     }));
 }

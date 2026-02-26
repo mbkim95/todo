@@ -23,7 +23,9 @@ export function toTask(
         priorityLabel: PRIORITY_LABEL[entity.priority],
         folderTitle: folderTitle,
         tagTitles: tagTitles,
-        dateText: formatDate(entity.date),
+        dueDate: new Date(entity.dueDate).valueOf(),
+        dateText: formatDate(entity.dueDate),
+        createdAt: entity.createdAt,
         isBookmarked: entity.isBookmarked,
     }
 }

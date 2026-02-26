@@ -7,6 +7,7 @@ import {useState} from "react";
 import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Tag} from "@/app/ui/models/Tag.ts";
 import {TaskCreateModal, type AddTaskInput} from "@/app/ui/components/TaskCreateModal.tsx";
+import type {TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
 type MainLayoutProps = {
     tasks: Task[],
@@ -14,16 +15,31 @@ type MainLayoutProps = {
     tags: Tag[],
     onTaskChanged: (task: Task) => void,
     onTaskAdded: (input: AddTaskInput) => void,
+    currentSorting: TaskSorting,
+    sortingList: TaskSorting[],
+    onSortingChanged: (sorting: TaskSorting) => void,
 };
 
-export function MainLayout(
-    {tasks, folders, tags, onTaskChanged, onTaskAdded}: MainLayoutProps,
-) {
+export function MainLayout({
+                               tasks,
+                               folders,
+                               tags,
+                               onTaskChanged,
+                               onTaskAdded,
+                               currentSorting,
+                               sortingList,
+                               onSortingChanged,
+                           }: MainLayoutProps) {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
 
     return (
         <main className="flex-1 flex flex-col bg-background/50">
-            <Header onCreateClick={() => setIsCreateOpen((prev) => !prev)}/>
+            <Header
+                currentSorting={currentSorting}
+                sortingList={sortingList}
+                onSortingChanged={onSortingChanged}
+                onCreateClick={() => setIsCreateOpen((prev) => !prev)}
+            />
 
             <TaskCreateModal
                 open={isCreateOpen}

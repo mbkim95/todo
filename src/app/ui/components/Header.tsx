@@ -2,8 +2,14 @@ import {SearchBar} from "@/app/ui/components/SearchBar.tsx";
 import {Button} from "@/app/ui/components/ui/button.tsx";
 import {Plus} from "lucide-react";
 import {TaskFilter} from "@/app/ui/components/TaskFilter.tsx";
+import type {TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
-export function Header({onCreateClick}: { onCreateClick: () => void }) {
+export function Header({currentSorting, sortingList, onSortingChanged, onCreateClick}: {
+    currentSorting: TaskSorting,
+    sortingList: TaskSorting[],
+    onSortingChanged: (sorting: TaskSorting) => void,
+    onCreateClick: () => void
+}) {
     return (
         <header className="flex flex-col gap-5 border-b bg-card px-8 py-5">
             <div className="flex items-center justify-center-safe gap-8">
@@ -14,7 +20,11 @@ export function Header({onCreateClick}: { onCreateClick: () => void }) {
                     <Plus className="w-5 h-5"/> 새 할 일 추가
                 </Button>
             </div>
-            <TaskFilter/>
+            <TaskFilter
+                currentSorting={currentSorting}
+                sortingList={sortingList}
+                onSortingChanged={onSortingChanged}
+            />
         </header>
     );
 }

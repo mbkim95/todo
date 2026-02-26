@@ -8,8 +8,13 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger
 } from "@/app/ui/components/ui/dropdown-menu.tsx";
+import {TASK_SORTING_LABEL, type TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
-export function TaskFilter() {
+export function TaskFilter({currentSorting, sortingList, onSortingChanged}: {
+    currentSorting: TaskSorting,
+    sortingList: TaskSorting[],
+    onSortingChanged: (sorting: TaskSorting) => void
+}) {
     return (
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -27,16 +32,20 @@ export function TaskFilter() {
 
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm"
-                            className="gap-2 text-muted-foreground font-medium hover:text-foreground">
-                        <SortAsc className="w-4 h-4"/> 최신 생성순 <ChevronRight
+                    <Button variant="ghost"
+                            size="sm"
+                            className="gap-2 text-muted-foreground font-medium hover:text-foreground"
+                    >
+                        <SortAsc className="w-4 h-4"/>{TASK_SORTING_LABEL[currentSorting]}<ChevronRight
                         className="w-3.5 h-3.5 rotate-90"/>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                    <DropdownMenuItem>최신 생성순</DropdownMenuItem>
-                    <DropdownMenuItem>마감일 임박순</DropdownMenuItem>
-                    <DropdownMenuItem>우선순위순</DropdownMenuItem>
+                    {sortingList.map((sorting) =>
+                        <DropdownMenuItem key={sorting} onClick={() => onSortingChanged(sorting)}>
+                            {TASK_SORTING_LABEL[sorting]}
+                        </DropdownMenuItem>
+                    )}
                 </DropdownMenuContent>
             </DropdownMenu>
         </div>

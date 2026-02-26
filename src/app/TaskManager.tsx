@@ -7,11 +7,7 @@ export function TaskManager() {
 
     return (
         <div className="flex h-screen w-full bg-background text-foreground">
-
-            {/* --- SIDEBAR --- */}
             <SideBar folders={folders} tags={tags} tasks={tasks}/>
-
-            {/* --- MAIN AREA --- */}
             <MainLayout
                 tasks={tasks}
                 folders={folders}

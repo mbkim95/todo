@@ -1,3 +1,4 @@
+import type {LucideIcon} from "lucide-react";
 import {Bookmark, CheckCircle2, Clock, Edit2, FolderPlus, LayoutGrid, MoreHorizontal, Trash2} from "lucide-react";
 import {Button} from "@/app/ui/components/ui/button.tsx";
 import {
@@ -13,7 +14,84 @@ import type {Tag} from "@/app/ui/models/Tag.ts";
 import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 
-export function SideBar({folders, tags, tasks}: { folders: Folder[], tags: Tag[], tasks: Task[] }) {
+type SideBarProps = { folders: Folder[], tags: Tag[], tasks: Task[] };
+
+type SmartViewButtonProps = {
+    icon: LucideIcon,
+    label: string,
+    count?: number,
+    active?: boolean,
+};
+
+function SectionTitle({title, className = ""}: { title: string, className?: string }) {
+    return (
+        <p className={`text-[11px] font-bold text-muted-foreground uppercase tracking-wider ${className}`}>{title}</p>
+    );
+}
+
+function SmartViewButton({icon: Icon, label, count, active = false}: SmartViewButtonProps) {
+    if (active) {
+        return (
+            <Button variant="secondary" className="w-full justify-between shadow-none">
+                <span className="flex items-center gap-2 font-semibold">
+                    <Icon className="w-4 h-4"/>
+                    {label}
+                </span>
+                {count}
+            </Button>
+        );
+    }
+
+    return (
+        <Button variant="ghost" className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
+            <Icon className="w-4 h-4"/>
+            {label}
+        </Button>
+    );
+}
+
+function FolderRow({folder}: { folder: Folder }) {
+    return (
+        <div
+            className="group flex h-9 w-full items-center justify-between rounded-md px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer transition-all">
+            <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-primary/60"/>
+                <span>{folder.title}</span>
+            </div>
+
+            <div className="flex items-center gap-1">
+                <span className="px-1 text-xs tabular-nums">{folder.taskCount}</span>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <MoreHorizontal className="w-3.5 h-3.5"/>
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-32">
+                        <DropdownMenuItem className="gap-2">
+                            <Edit2 className="w-3.5 h-3.5"/>
+                            이름 수정
+                        </DropdownMenuItem>
+                        {folder.canRemove && (
+                            <>
+                                <DropdownMenuSeparator/>
+                                <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive">
+                                    <Trash2 className="w-3.5 h-3.5"/>
+                                    삭제
+                                </DropdownMenuItem>
+                            </>
+                        )}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+        </div>
+    );
+}
+
+export function SideBar({folders, tags, tasks}: SideBarProps) {
     return (
         <aside className="w-72 border-r bg-card flex flex-col shadow-sm">
             <div className="p-6">
@@ -25,85 +103,38 @@ export function SideBar({folders, tags, tasks}: { folders: Folder[], tags: Tag[]
                 </div>
 
                 <nav className="space-y-7">
-                    {/* 1. 스마트 필터 섹션 */}
-                    <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider px-2 mb-2">Smart
-                            Views</p>
-                        <Button variant="secondary" className="w-full justify-between shadow-none">
-                                <span className="flex items-center gap-2 font-semibold">
-                                    <LayoutGrid className="w-4 h-4"/>
-                                    전체 할 일
-                                </span>
-                            {tasks.length}
-                        </Button>
-                        <Button variant="ghost"
-                                className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
-                            <Clock className="w-4 h-4"/>
-                            오늘 마감
-                        </Button>
-                        <Button variant="ghost"
-                                className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground">
-                            <Bookmark className="w-4 h-4"/>
-                            중요
-                        </Button>
-                    </div>
+                    <section className="space-y-1">
+                        <SectionTitle title="Smart Views" className="px-2 mb-2"/>
+                        <SmartViewButton icon={LayoutGrid} label="전체 할 일" count={tasks.length} active/>
+                        <SmartViewButton icon={Clock} label="오늘 마감"/>
+                        <SmartViewButton icon={Bookmark} label="중요"/>
+                    </section>
 
-                    {/* 2. 폴더 섹션 (CRUD) */}
                     <section className="space-y-2">
                         <div className="flex items-center justify-between px-2">
-                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Folders</p>
+                            <SectionTitle title="Folders"/>
                             <Button variant="ghost" size="icon" className="h-6 w-6">
                                 <FolderPlus className="w-4 h-4 text-muted-foreground"/>
                             </Button>
                         </div>
-                        <ScrollArea className="h-55 pr-3">
+                        <ScrollArea className="h-55">
                             <div className="space-y-1">
-
-                                {folders.map((folder) => (
-                                    <div key={folder.id}
-                                         className="group flex items-center justify-between px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer transition-colors">
-                                        <div className="flex items-center gap-2.5">
-                                            <div className="w-2 h-2 rounded-full bg-primary/60"/>
-                                            <span className="font-medium">{folder.title}</span>
-                                        </div>
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="icon"
-                                                        className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                    <MoreHorizontal className="w-3.5 h-3.5"/>
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end" className="w-32">
-                                                <DropdownMenuItem className="gap-2"><Edit2
-                                                    className="w-3.5 h-3.5"/> 이름 수정</DropdownMenuItem>
-                                                {folder.canRemove && (<>
-                                                    <DropdownMenuSeparator/>
-                                                    <DropdownMenuItem
-                                                        className="gap-2 text-destructive focus:text-destructive">
-                                                        <Trash2 className="w-3.5 h-3.5"/> 삭제
-                                                    </DropdownMenuItem>
-                                                </>)
-                                                }
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </div>
-                                ))}
+                                {folders.map((folder) => <FolderRow key={folder.id} folder={folder}/>)}
                             </div>
                         </ScrollArea>
                     </section>
 
-                    {/* 3. 태그 섹션 */}
                     <section className="space-y-3">
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider px-2">Quick
-                            Tags</p>
+                        <SectionTitle title="Quick Tags" className="px-2"/>
                         <div className="flex flex-wrap gap-1.5 px-2">
                             {tags.map((tag) => (
-                                    <Badge variant="outline" key={tag.id}
-                                           className="hover:bg-accent transition-colors cursor-pointer font-normal border-border">
-                                        #{tag.title}
-                                    </Badge>
-                                )
-                            )}
+                                <Badge
+                                    variant="outline"
+                                    key={tag.id}
+                                    className="hover:bg-accent transition-colors cursor-pointer font-normal border-border">
+                                    #{tag.title}
+                                </Badge>
+                            ))}
                         </div>
                     </section>
                 </nav>

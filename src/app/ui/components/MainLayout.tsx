@@ -8,39 +8,31 @@ import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Tag} from "@/app/ui/models/Tag.ts";
 import {TaskCreateModal, type AddTaskInput} from "@/app/ui/components/TaskCreateModal.tsx";
 
+type MainLayoutProps = {
+    tasks: Task[],
+    folders: Folder[],
+    tags: Tag[],
+    onTaskChanged: (task: Task) => void,
+    onTaskAdded: (input: AddTaskInput) => void,
+};
+
 export function MainLayout(
-    {
-        tasks,
-        folders,
-        tags,
-        onTaskChanged,
-        onTaskAdded,
-    }: {
-        tasks: Task[],
-        folders: Folder[],
-        tags: Tag[],
-        onTaskChanged: (task: Task) => void,
-        onTaskAdded: (input: AddTaskInput) => void,
-    },
+    {tasks, folders, tags, onTaskChanged, onTaskAdded}: MainLayoutProps,
 ) {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
-    const closeModal = () => setIsCreateOpen(false);
 
     return (
         <main className="flex-1 flex flex-col bg-background/50">
-
-            {/* HEADER: Search & Global Actions */}
             <Header onCreateClick={() => setIsCreateOpen((prev) => !prev)}/>
 
             <TaskCreateModal
                 open={isCreateOpen}
                 folders={folders}
                 tags={tags}
-                onClose={closeModal}
+                onClose={() => setIsCreateOpen(false)}
                 onSubmit={onTaskAdded}
             />
 
-            {/* TASK LIST AREA */}
             <ScrollArea className="flex-1">
                 <div className="mx-auto p-8 space-y-4">
                     <div className="flex items-center justify-between mb-6">
@@ -50,7 +42,6 @@ export function MainLayout(
                         </h2>
                     </div>
 
-                    {/* Task Card Item */}
                     {tasks.map((task) => (
                         <TaskItem key={task.id} task={task} onTaskChanged={onTaskChanged}/>
                     ))}

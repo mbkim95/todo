@@ -7,8 +7,7 @@ import type {Task} from "@/app/ui/models/Task.ts";
 
 export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (task: Task) => void }) {
     return (
-        <div key={task.id}
-             className="group bg-card p-4 rounded-2xl border border-border flex items-center gap-4 hover:border-primary/50 hover:shadow-md transition-all duration-200">
+        <div className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
             <Checkbox
                 id={`task-${task.id}`}
                 className="w-5 h-5 rounded-md"
@@ -51,7 +50,7 @@ export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (ta
             </div>
 
             <div
-                className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all transform translate-x-1 group-hover:translate-x-0 shrink-0">
+                className="flex shrink-0 items-center gap-1 opacity-0 transition-all translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
                 <Button variant="ghost" size="icon"
                         className="h-8 w-8 text-muted-foreground hover:text-foreground">
                     <Edit2 className="w-4 h-4"/>
@@ -62,8 +61,6 @@ export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (ta
                 </Button>
 
             </div>
-
-            {/* 북마크 */}
             <Button variant="ghost" size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-primary">
                 <Bookmark className="w-4 h-4"/>

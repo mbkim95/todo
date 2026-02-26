@@ -35,12 +35,10 @@ export function MainLayout(
 
             <ScrollArea className="flex-1">
                 <div className="mx-auto p-8 space-y-4">
-                    <div className="flex items-center justify-between mb-6">
-                        <h2 className="text-lg font-bold flex items-center gap-2">
-                            전체 할 일
-                            <Badge variant="secondary" className="font-bold">{tasks.length}</Badge>
-                        </h2>
-                    </div>
+                    <h2 className="mb-6 flex items-center gap-2 text-lg font-bold">
+                        전체 할 일
+                        <Badge variant="secondary" className="font-bold">{tasks.length}</Badge>
+                    </h2>
 
                     {tasks.map((task) => (
                         <TaskItem key={task.id} task={task} onTaskChanged={onTaskChanged}/>

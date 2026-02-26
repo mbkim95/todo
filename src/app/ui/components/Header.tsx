@@ -5,7 +5,7 @@ import {TaskFilter} from "@/app/ui/components/TaskFilter.tsx";
 
 export function Header({onCreateClick}: { onCreateClick: () => void }) {
     return (
-        <header className="bg-card border-b px-8 py-5 flex flex-col gap-5">
+        <header className="flex flex-col gap-5 border-b bg-card px-8 py-5">
             <div className="flex items-center justify-center-safe gap-8">
                 <SearchBar/>
                 <Button
@@ -14,8 +14,6 @@ export function Header({onCreateClick}: { onCreateClick: () => void }) {
                     <Plus className="w-5 h-5"/> 새 할 일 추가
                 </Button>
             </div>
-
-            {/* FILTER & SORT BAR */}
             <TaskFilter/>
         </header>
     );

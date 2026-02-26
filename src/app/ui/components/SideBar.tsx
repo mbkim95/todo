@@ -24,15 +24,13 @@ type SmartViewButtonProps = {
 };
 
 function SectionTitle({title, className = ""}: { title: string, className?: string }) {
-    return (
-        <p className={`text-[11px] font-bold text-muted-foreground uppercase tracking-wider ${className}`}>{title}</p>
-    );
+    return <p className={`text-[11px] font-bold text-muted-foreground uppercase tracking-wider ${className}`}>{title}</p>;
 }
 
 function SmartViewButton({icon: Icon, label, count, active = false}: SmartViewButtonProps) {
     if (active) {
         return (
-            <Button variant="secondary" className="w-full justify-between shadow-none">
+            <Button variant="secondary" className="w-full justify-between">
                 <span className="flex items-center gap-2 font-semibold">
                     <Icon className="w-4 h-4"/>
                     {label}
@@ -52,10 +50,9 @@ function SmartViewButton({icon: Icon, label, count, active = false}: SmartViewBu
 
 function FolderRow({folder}: { folder: Folder }) {
     return (
-        <div
-            className="group flex h-9 w-full items-center justify-between rounded-md px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer transition-all">
+        <div className="group flex h-9 w-full cursor-pointer items-center justify-between rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
             <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-primary/60"/>
+                <div className="h-2 w-2 rounded-full bg-primary/60"/>
                 <span>{folder.title}</span>
             </div>
 
@@ -63,10 +60,7 @@ function FolderRow({folder}: { folder: Folder }) {
                 <span className="px-1 text-xs tabular-nums">{folder.taskCount}</span>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 transition-opacity group-hover:opacity-100">
                             <MoreHorizontal className="w-3.5 h-3.5"/>
                         </Button>
                     </DropdownMenuTrigger>
@@ -93,7 +87,7 @@ function FolderRow({folder}: { folder: Folder }) {
 
 export function SideBar({folders, tags, tasks}: SideBarProps) {
     return (
-        <aside className="w-72 border-r bg-card flex flex-col shadow-sm">
+        <aside className="w-72 border-r bg-card shadow-sm">
             <div className="p-6">
                 <div className="flex items-center gap-2.5 px-1 mb-8">
                     <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-md">
@@ -131,7 +125,7 @@ export function SideBar({folders, tags, tasks}: SideBarProps) {
                                 <Badge
                                     variant="outline"
                                     key={tag.id}
-                                    className="hover:bg-accent transition-colors cursor-pointer font-normal border-border">
+                                    className="cursor-pointer border-border font-normal transition-colors hover:bg-accent">
                                     #{tag.title}
                                 </Badge>
                             ))}

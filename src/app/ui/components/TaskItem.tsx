@@ -21,7 +21,7 @@ export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (ta
             <div className="flex-1 space-y-1.5 min-w-0">
                 <div className="flex items-center gap-3">
                     <label htmlFor={`task-${task.id}`}
-                           className="text-[15px] font-semibold cursor-pointer group-hover:text-primary transition-colors truncate">
+                           className={`text-[15px] font-semibold cursor-pointer group-hover:text-primary transition-colors truncate ${task.isDone ? "line-through text-muted-foreground" : ""}`}>
                         {task.title}
                     </label>
                     <Badge

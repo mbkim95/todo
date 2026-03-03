@@ -9,10 +9,10 @@ import {Checkbox} from "@/app/ui/components/ui/checkbox.tsx";
 
 export interface AddTaskInput {
     title: string;
-    folderId?: string;
+    folderId: string;
     tagIds?: string[];
-    priority?: Task["priority"];
-    date: string;
+    priority: Task["priority"];
+    dueDate: string;
 }
 
 function todayDate(): string {
@@ -38,14 +38,14 @@ export function TaskCreateModal(
     const [folderId, setFolderId] = useState(folders[0].id);
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
     const [priority, setPriority] = useState<Task["priority"]>(Priority.Medium);
-    const [date, setDate] = useState(todayDate());
+    const [dueDate, setDueDate] = useState(todayDate());
 
     const resetForm = () => {
         setTitle("");
-        setFolderId("");
+        setFolderId(folders[0].id);
         setSelectedTagIds([]);
         setPriority(Priority.Medium);
-        setDate(todayDate());
+        setDueDate(todayDate());
     };
 
     const close = () => {
@@ -67,10 +67,10 @@ export function TaskCreateModal(
 
         onSubmit({
             title: trimmedTitle,
-            folderId: folderId || undefined,
+            folderId: folderId,
             tagIds: selectedTagIds,
             priority,
-            date,
+            dueDate: dueDate,
         });
         close();
     };
@@ -118,8 +118,8 @@ export function TaskCreateModal(
 
                     <Input
                         type="date"
-                        value={date}
-                        onChange={(e) => setDate(e.target.value)}
+                        value={dueDate}
+                        onChange={(e) => setDueDate(e.target.value)}
                     />
                 </div>
 

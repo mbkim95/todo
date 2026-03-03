@@ -5,16 +5,16 @@ import {folderSelectors} from "@/app/domain/selector/folderSelectors.ts";
 import {tagSelectors} from "@/app/domain/selector/tagSelectors.ts";
 import {loadState, saveState} from "@/app/storage/stateStorage.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
-import {Priority} from "@/app/domain/entities/Priority.ts";
 import {formatDateText, generateUUID} from "@/app/hooks/utils.ts";
 import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
+import type {Priority} from "@/app/domain/entities/Priority.ts";
 
 export interface CreateTaskInput {
     title: string;
-    folderId?: string;
+    folderId: string;
     tagIds?: string[];
-    priority?: number;
-    dueDate?: string;
+    priority: Priority;
+    dueDate: string;
 }
 
 export function useTaskManager() {
@@ -74,6 +74,8 @@ export function useTaskManager() {
         const title = input.title.trim();
         if (!title) return;
 
+        console.log(input.dueDate);
+
         setState((prev) => {
             const id = generateUUID();
             const folderId = input.folderId ?? Object.keys(prev.folders)[0] ?? "";
@@ -81,10 +83,10 @@ export function useTaskManager() {
                 id,
                 title,
                 isDone: false,
-                priority: (input.priority ?? Priority.Medium) as Task["priority"],
+                priority: input.priority as Task["priority"],
                 folderId,
                 tagIds: input.tagIds ?? [],
-                dueDate: input.dueDate ?? new Date().toISOString(),
+                dueDate: input.dueDate,
                 createdAt: Date.now(),
                 isBookmarked: false,
             };

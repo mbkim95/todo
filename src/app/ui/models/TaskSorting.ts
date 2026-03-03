@@ -20,27 +20,27 @@ export function sortTasks(tasks: Task[], sorting: TaskSorting): Task[] {
     switch (sorting) {
         case TASK_SORTING.LATEST_CREATED:
             return sorted.sort((a, b) =>
-                compareByCompletion(a, b)
-                || compareByCreatedAtDesc(a, b)
+                compareByCreatedAtDesc(a, b)
                 || compareByPriorityDesc(a, b)
+                || compareByCompletion(a, b)
                 || compareById(a, b)
             );
 
         case TASK_SORTING.NEAREST_DEADLINE:
             return sorted.sort((a, b) =>
-                compareByCompletion(a, b)
-                || compareByDueDateAsc(a, b)
+                compareByDueDateAsc(a, b)
                 || compareByPriorityDesc(a, b)
                 || compareByCreatedAtDesc(a, b)
+                || compareByCompletion(a, b)
                 || compareById(a, b)
             );
 
         case TASK_SORTING.HIGHEST_PRIORITY:
             return sorted.sort((a, b) =>
-                compareByCompletion(a, b)
-                || compareByPriorityDesc(a, b)
+                compareByPriorityDesc(a, b)
                 || compareByDueDateAsc(a, b)
                 || compareByCreatedAtDesc(a, b)
+                || compareByCompletion(a, b)
                 || compareById(a, b)
             );
 

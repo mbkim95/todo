@@ -1,11 +1,11 @@
-import {useState} from "react";
 import type {Task} from "@/app/ui/models/Task.ts";
 import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Tag} from "@/app/ui/models/Tag.ts";
+import type {Priority as PriorityType} from "@/app/domain/entities/Priority.ts";
 import {Priority} from "@/app/domain/entities/Priority.ts";
 import {Input} from "@/app/ui/components/ui/input.tsx";
-import {Button} from "@/app/ui/components/ui/button.tsx";
-import {Checkbox} from "@/app/ui/components/ui/checkbox.tsx";
+import {useCreateModalForm} from "@/app/hooks/useCreateModalForm.ts";
+import {CreateModalShell} from "@/app/ui/components/CreateModalShell.tsx";
 
 export interface AddTaskInput {
     title: string;
@@ -21,6 +21,12 @@ function todayDate(): string {
     return local.toISOString().slice(0, 10);
 }
 
+const toPriority = (value: string): PriorityType => {
+    const n = Number(value);
+    if (n === Priority.High || n === Priority.Medium || n === Priority.Low) return n;
+    return Priority.Medium;
+}
+
 export function TaskCreateModal(
     {
         folders,
@@ -34,125 +40,87 @@ export function TaskCreateModal(
         onSubmit: (input: AddTaskInput) => void;
     },
 ) {
-    const [title, setTitle] = useState("");
-    const [folderId, setFolderId] = useState(folders[0].id);
-    const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
-    const [priority, setPriority] = useState<Task["priority"]>(Priority.Medium);
-    const [dueDate, setDueDate] = useState(todayDate());
-
-    const resetForm = () => {
-        setTitle("");
-        setFolderId(folders[0].id);
-        setSelectedTagIds([]);
-        setPriority(Priority.Medium);
-        setDueDate(todayDate());
-    };
-
-    const close = () => {
-        resetForm();
-        onClose();
-    };
-
-    const toggleTag = (tagId: string) => {
-        setSelectedTagIds((prev) =>
-            prev.includes(tagId)
-                ? prev.filter((id) => id !== tagId)
-                : [...prev, tagId],
-        );
-    };
-
-    const handleSubmit = () => {
-        const trimmedTitle = title.trim();
-        if (!trimmedTitle) return;
-
-        onSubmit({
-            title: trimmedTitle,
-            folderId: folderId,
-            tagIds: selectedTagIds,
-            priority,
-            dueDate: dueDate,
-        });
-        close();
-    };
+    const {form, setForm, close, submit} = useCreateModalForm({
+        initialValue: {
+            title: "",
+            priority: Priority.Medium as PriorityType,
+            folderId: folders[0].id,
+            tagIds: [],
+            dueDate: todayDate()
+        },
+        validate: (t) => t.title.trim().length > 0,
+        onSubmit: (t) => onSubmit({
+            title: t.title.trim(),
+            folderId: t.folderId,
+            tagIds: t.tagIds,
+            priority: t.priority,
+            dueDate: t.dueDate
+        }),
+        onClose
+    })
 
     return (
-        <div
-            className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] px-4 py-8 flex items-start justify-center"
-            onClick={close}
+        <CreateModalShell
+            title={"새 할 일 추가"}
+            onClose={close}
+            onSubmit={submit}
+            submitDisabled={!form.title.trim()}
         >
-            <div
-                className="w-full max-w-2xl bg-card border rounded-2xl shadow-xl p-5 space-y-4"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="flex items-center">
-                    <p className="text-base font-bold">새 할 일 추가</p>
-                </div>
+            <Input
+                value={form.title}
+                onChange={(e) => setForm({...form, title: e.target.value})}
+                placeholder="할 일 제목을 입력하세요"
+                autoFocus
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <select
+                    className="h-9 rounded-md border bg-transparent px-3 text-sm"
+                    value={form.folderId}
+                    onChange={(e) => setForm({...form, folderId: e.target.value})}
+                >
+                    {folders.map((folder) => (
+                        <option key={folder.id} value={folder.id}>{folder.title}</option>
+                    ))}
+                </select>
+
+                <select
+                    className="h-9 rounded-md border bg-transparent px-3 text-sm"
+                    value={String(form.priority)}
+                    onChange={(e) => setForm({...form, priority: toPriority(e.target.value)})}
+                >
+                    <option value={String(Priority.High)}>High</option>
+                    <option value={String(Priority.Medium)}>Medium</option>
+                    <option value={String(Priority.Low)}>Low</option>
+                </select>
 
                 <Input
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="할 일 제목을 입력하세요"
-                    autoFocus
+                    type="date"
+                    value={form.dueDate}
+                    onChange={(e) => setForm({...form, dueDate: e.target.value})}
                 />
+            </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <select
-                        className="h-9 rounded-md border bg-transparent px-3 text-sm"
-                        value={folderId}
-                        onChange={(e) => setFolderId(e.target.value)}
-                    >
-                        {folders.map((folder) => (
-                            <option key={folder.id} value={folder.id}>{folder.title}</option>
-                        ))}
-                    </select>
-
-                    <select
-                        className="h-9 rounded-md border bg-transparent px-3 text-sm"
-                        value={String(priority)}
-                        onChange={(e) => setPriority(Number(e.target.value) as Task["priority"])}
-                    >
-                        <option value={String(Priority.High)}>High</option>
-                        <option value={String(Priority.Medium)}>Medium</option>
-                        <option value={String(Priority.Low)}>Low</option>
-                    </select>
-
-                    <Input
-                        type="date"
-                        value={dueDate}
-                        onChange={(e) => setDueDate(e.target.value)}
-                    />
-                </div>
-
-                <div className="space-y-2">
-                    <p className="text-sm font-semibold">태그 선택(다중)</p>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-40 overflow-auto rounded-md border p-2">
-                        {tags.length === 0 && (
-                            <p className="text-xs text-muted-foreground">사용 가능한 태그가 없습니다.</p>
-                        )}
-                        {tags.map((tag) => (
-                            <label
-                                key={tag.id}
-                                className="flex items-center gap-2 text-sm rounded-md px-2 py-1 hover:bg-accent cursor-pointer"
-                            >
-                                <Checkbox
-                                    checked={selectedTagIds.includes(tag.id)}
-                                    onCheckedChange={() => toggleTag(tag.id)}
-                                />
-                                <span>#{tag.title}</span>
-                            </label>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="flex justify-end gap-2">
-                    <Button variant="ghost" onClick={close}>
-                        취소
-                    </Button>
-                    <Button onClick={handleSubmit} disabled={!title.trim()}>
-                        생성
-                    </Button>
+            <div className="space-y-2">
+                <p className="text-sm font-semibold">태그 선택(다중)</p>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-40 overflow-auto rounded-md border p-2">
+                    {tags.length === 0 && (
+                        <p className="text-xs text-muted-foreground">사용 가능한 태그가 없습니다.</p>
+                    )}
+                    {tags.map((tag) => (
+                        <label
+                            key={tag.id}
+                            className="flex items-center gap-2 text-sm rounded-md px-2 py-1 hover:bg-accent cursor-pointer"
+                        >
+                            {/*<Checkbox*/}
+                            {/*    checked={selectedTagIds.includes(tag.id)}*/}
+                            {/*    onCheckedChange={() => toggleTag(tag.id)}*/}
+                            {/*/>*/}
+                            <span>#{tag.title}</span>
+                        </label>
+                    ))}
                 </div>
             </div>
-        </div>
+        </CreateModalShell>
     );
 }

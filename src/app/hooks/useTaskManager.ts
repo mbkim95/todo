@@ -8,6 +8,7 @@ import type {Task} from "@/app/ui/models/Task.ts";
 import {formatDateText, generateUUID} from "@/app/hooks/utils.ts";
 import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
 import type {Priority} from "@/app/domain/entities/Priority.ts";
+import type {FolderEntity} from "@/app/domain/entities/FolderEntity.ts";
 
 export interface CreateTaskInput {
     title: string;
@@ -71,6 +72,8 @@ export function useTaskManager() {
     };
 
     const addTask = (input: CreateTaskInput) => {
+        console.log(input);
+
         const title = input.title.trim();
         if (!title) return;
 
@@ -112,10 +115,32 @@ export function useTaskManager() {
         });
     };
 
+    const addFolder = (title: string) => {
+        const folderName = title.trim();
+
+        if (!folderName) return;
+
+        setState((prev) => {
+            const id = generateUUID();
+            const newFoler: FolderEntity = {
+                id: id,
+                title: folderName,
+                taskIds: [],
+                canRemove: true,
+            }
+
+            return {
+                ...prev,
+                folders: {...prev.folders, [id]: newFoler}
+            }
+        })
+    }
+
     return {
         folders,
         tags,
         tasks,
+        addFolder,
         addTask,
         updateTask,
         removeTask,

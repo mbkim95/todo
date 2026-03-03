@@ -5,7 +5,7 @@ import {sortTasks, TASK_SORTING, type TaskSorting} from "@/app/ui/models/TaskSor
 import {useMemo, useState} from "react";
 
 export function TaskManager() {
-    const {folders, tags, tasks, addTask, updateTask} = useTaskManager();
+    const {folders, tags, tasks, addFolder, addTask, updateTask} = useTaskManager();
     const [currentSorting, setCurrentSorting] = useState<TaskSorting>(TASK_SORTING.LATEST_CREATED);
     const sortingList: TaskSorting[] = Object.values(TASK_SORTING);
     const sortedTasks = useMemo(() => sortTasks(tasks, currentSorting), [tasks, currentSorting]);
@@ -16,7 +16,7 @@ export function TaskManager() {
 
     return (
         <div className="flex h-screen w-full bg-background text-foreground">
-            <SideBar folders={folders} tags={tags} tasks={tasks}/>
+            <SideBar folders={folders} tags={tags} tasks={tasks} onFolderCreated={addFolder}/>
             <MainLayout
                 tasks={sortedTasks}
                 folders={folders}

@@ -1,19 +1,8 @@
 import type {FolderEntity} from "@/app/domain/entities/FolderEntity.ts";
-import type {TagEntity} from "@/app/domain/entities/TagEntity.ts";
-import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
-import {STORAGE_KEY} from "@/app/storage/schema.ts";
+import {STORAGE_KEY, type StorageState} from "@/app/storage/schema.ts";
 import {generateUUID} from "@/app/hooks/utils.ts";
 
-export interface StorageStateV1 {
-    version: 1;
-    folders: Record<string, FolderEntity>,
-    tags: Record<string, TagEntity>,
-    tasks: Record<string, TaskEntity>,
-}
-
-type AnyState = StorageStateV1;
-
-function createDefaultState(): AnyState {
+function createDefaultState(): StorageState {
     const defaultFolder: FolderEntity = {
         id: generateUUID(),
         title: '기본',
@@ -43,7 +32,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null;
 }
 
-function isAnyState(value: unknown): value is AnyState {
+function isAnyState(value: unknown): value is StorageState {
     if (!isRecord(value)) return false;
     return value.version === 1
         && isRecord(value.folders)
@@ -51,7 +40,7 @@ function isAnyState(value: unknown): value is AnyState {
         && isRecord(value.tasks);
 }
 
-export function loadState(): AnyState {
+export function loadState(): StorageState {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = safeParse(raw);
     if (isAnyState(parsed)) {
@@ -63,7 +52,7 @@ export function loadState(): AnyState {
     return defaultState;
 }
 
-export function saveState(state: StorageStateV1): boolean {
+export function saveState(state: StorageState): boolean {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
@@ -72,6 +61,3 @@ export function saveState(state: StorageStateV1): boolean {
         return false;
     }
 }
-
-
-// {"version":1,"folders":{"folder":{"id":"3a4690a6-bf17-4f4b-91fd-7a2b36dfc5f8","title":"기본","taskIds":[]}},"tags":{},"tasks":{}}

@@ -1,5 +1,4 @@
-import type {StorageState} from "@/app/storage/schema.ts";
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useMemo, useReducer} from "react";
 import {toTask} from "@/app/domain/mapper/taskViewMapper.ts";
 import {folderSelectors} from "@/app/domain/selector/folderSelectors.ts";
 import {tagSelectors} from "@/app/domain/selector/tagSelectors.ts";
@@ -9,6 +8,7 @@ import {formatDateText, generateUUID} from "@/app/hooks/utils.ts";
 import type {TaskEntity} from "@/app/domain/entities/TaskEntity.ts";
 import type {Priority} from "@/app/domain/entities/Priority.ts";
 import type {FolderEntity} from "@/app/domain/entities/FolderEntity.ts";
+import type {StorageState} from "@/app/storage/schema.ts";
 
 export interface CreateTaskInput {
     title: string;
@@ -18,8 +18,107 @@ export interface CreateTaskInput {
     dueDate: string;
 }
 
+type State = StorageState
+
+type Action =
+    | { type: 'add_task'; input: CreateTaskInput }
+    | { type: 'update_task'; task: Task }
+    | { type: 'remove_task'; taskId: string }
+    | { type: 'add_folder'; title: string }
+
+function reducer(state: State, action: Action): State {
+    switch (action.type) {
+        case 'add_task': {
+            const title = action.input.title.trim();
+            if (!title) return state;
+
+            const id = generateUUID();
+            const folderId = action.input.folderId ?? Object.keys(state.folders)[0] ?? "";
+            const nextTask: TaskEntity = {
+                id,
+                title,
+                isDone: false,
+                priority: action.input.priority as Task["priority"],
+                folderId,
+                tagIds: action.input.tagIds ?? [],
+                dueDate: action.input.dueDate,
+                createdAt: Date.now(),
+                isBookmarked: false,
+            };
+
+            const targetFolder = state.folders[folderId];
+
+            return {
+                ...state,
+                folders: targetFolder
+                    ? {
+                        ...state.folders,
+                        [folderId]: {
+                            ...targetFolder,
+                            taskIds: [...targetFolder.taskIds, id],
+                        },
+                    }
+                    : state.folders,
+                tasks: {
+                    ...state.tasks,
+                    [id]: nextTask,
+                },
+            };
+        }
+        case 'update_task': {
+            const task = action.task;
+            const current = state.tasks[task.id];
+            if (!current) return state;
+
+            return {
+                ...state,
+                tasks: {
+                    ...state.tasks,
+                    [task.id]: {
+                        ...current,
+                        title: task.title,
+                        isDone: task.isDone,
+                        priority: task.priority,
+                        isBookmarked: task.isBookmarked,
+                    },
+                },
+            };
+        }
+        case 'remove_task': {
+            const taskId = action.taskId;
+            if (!state.tasks[taskId]) return state;
+
+            const nextTasks = {...state.tasks};
+            delete nextTasks[taskId];
+
+            return {...state, tasks: nextTasks};
+        }
+        case 'add_folder': {
+            const title = action.title;
+            const folderName = title.trim();
+
+            if (!folderName) return state;
+
+            const id = generateUUID();
+            const newFolder: FolderEntity = {
+                id: id,
+                title: folderName,
+                taskIds: [],
+                canRemove: true,
+            }
+
+            return {
+                ...state,
+                folders: {...state.folders, [id]: newFolder}
+            };
+        }
+        default:
+            return state;
+    }
+}
+
 export function useTaskManager() {
-    const [state, setState] = useState<StorageState>(loadState);
+    const [state, dispatch] = useReducer(reducer, undefined, loadState);
 
     useEffect(() => {
         saveState(state)
@@ -38,102 +137,19 @@ export function useTaskManager() {
     }, [state.folders, state.tags, state.tasks]);
 
     const updateTask = (task: Task) => {
-        setState((prev) => {
-            const current = prev.tasks[task.id];
-            if (!current) return prev;
-
-            return {
-                ...prev,
-                tasks: {
-                    ...prev.tasks,
-                    [task.id]: {
-                        ...current,
-                        title: task.title,
-                        isDone: task.isDone,
-                        priority: task.priority,
-                        isBookmarked: task.isBookmarked,
-                    },
-                },
-            };
-        });
+        dispatch({type: 'update_task', task: task})
     };
 
     const removeTask = (taskId: string) => {
-        setState((prev) => {
-            if (!prev.tasks[taskId]) return prev;
-            const nextTasks = {...prev.tasks};
-            delete nextTasks[taskId];
-
-            return {
-                ...prev,
-                tasks: nextTasks,
-            };
-        });
+        dispatch({type: 'remove_task', taskId: taskId})
     };
 
     const addTask = (input: CreateTaskInput) => {
-        console.log(input);
-
-        const title = input.title.trim();
-        if (!title) return;
-
-        console.log(input.dueDate);
-
-        setState((prev) => {
-            const id = generateUUID();
-            const folderId = input.folderId ?? Object.keys(prev.folders)[0] ?? "";
-            const nextTask: TaskEntity = {
-                id,
-                title,
-                isDone: false,
-                priority: input.priority as Task["priority"],
-                folderId,
-                tagIds: input.tagIds ?? [],
-                dueDate: input.dueDate,
-                createdAt: Date.now(),
-                isBookmarked: false,
-            };
-
-            const targetFolder = prev.folders[folderId];
-
-            return {
-                ...prev,
-                folders: targetFolder
-                    ? {
-                        ...prev.folders,
-                        [folderId]: {
-                            ...targetFolder,
-                            taskIds: [...targetFolder.taskIds, id],
-                        },
-                    }
-                    : prev.folders,
-                tasks: {
-                    ...prev.tasks,
-                    [id]: nextTask,
-                },
-            };
-        });
+        dispatch({type: 'add_task', input: input})
     };
 
     const addFolder = (title: string) => {
-        const folderName = title.trim();
-
-        if (!folderName) return;
-
-        setState((prev) => {
-            const id = generateUUID();
-            const newFoler: FolderEntity = {
-                id: id,
-                title: folderName,
-                taskIds: [],
-                canRemove: true,
-            }
-
-            return {
-                ...prev,
-                folders: {...prev.folders, [id]: newFoler}
-            }
-        })
+        dispatch({type: 'add_folder', title: title})
     }
 
     return {

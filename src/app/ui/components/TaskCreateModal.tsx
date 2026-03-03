@@ -23,13 +23,11 @@ function todayDate(): string {
 
 export function TaskCreateModal(
     {
-        open,
         folders,
         tags,
         onClose,
         onSubmit,
     }: {
-        open: boolean;
         folders: Folder[];
         tags: Tag[];
         onClose: () => void;
@@ -76,8 +74,6 @@ export function TaskCreateModal(
         });
         close();
     };
-
-    if (!open) return null;
 
     return (
         <div

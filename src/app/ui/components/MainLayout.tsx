@@ -20,16 +20,17 @@ type MainLayoutProps = {
     onSortingChanged: (sorting: TaskSorting) => void,
 };
 
-export function MainLayout({
-                               tasks,
-                               folders,
-                               tags,
-                               onTaskChanged,
-                               onTaskAdded,
-                               currentSorting,
-                               sortingList,
-                               onSortingChanged,
-                           }: MainLayoutProps) {
+export function MainLayout(
+    {
+        tasks,
+        folders,
+        tags,
+        onTaskChanged,
+        onTaskAdded,
+        currentSorting,
+        sortingList,
+        onSortingChanged,
+    }: MainLayoutProps) {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
 
     return (
@@ -41,13 +42,12 @@ export function MainLayout({
                 onCreateClick={() => setIsCreateOpen((prev) => !prev)}
             />
 
-            <TaskCreateModal
-                open={isCreateOpen}
+            {isCreateOpen && <TaskCreateModal
                 folders={folders}
                 tags={tags}
                 onClose={() => setIsCreateOpen(false)}
                 onSubmit={onTaskAdded}
-            />
+            />}
 
             <ScrollArea className="flex-1">
                 <div className="mx-auto p-8 space-y-4">

@@ -10,21 +10,21 @@ import {
     Trash2,
     Trash2Icon
 } from "lucide-react";
-import {Button} from "@/app/ui/components/ui/button.tsx";
+import {Button} from "@/components/ui/button.tsx";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger
-} from "@/app/ui/components/ui/dropdown-menu.tsx";
-import {ScrollArea} from "@/app/ui/components/ui/scroll-area.tsx";
-import {Badge} from "@/app/ui/components/ui/badge.tsx";
+} from "@/components/ui/dropdown-menu.tsx";
+import {ScrollArea} from "@/components/ui/scroll-area.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
 import type {Tag} from "@/app/ui/models/Tag.ts";
 import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 import {useState} from "react";
-import {FolderCreateModal} from "@/app/ui/components/FolderCreateModal.tsx";
+import {FolderCreateModal} from "@/components/FolderCreateModal.tsx";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -35,7 +35,7 @@ import {
     AlertDialogHeader,
     AlertDialogMedia,
     AlertDialogTitle
-} from "@/app/ui/components/ui/alert-dialog.tsx";
+} from "@/components/ui/alert-dialog.tsx";
 import {toast} from "sonner";
 
 type SideBarProps = {

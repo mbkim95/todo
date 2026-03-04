@@ -1,12 +1,12 @@
 import type {Task} from "@/app/ui/models/Task.ts";
-import {Header} from "@/app/ui/components/Header.tsx";
-import {ScrollArea} from "@/app/ui/components/ui/scroll-area.tsx";
-import {Badge} from "@/app/ui/components/ui/badge.tsx";
-import {TaskItem} from "@/app/ui/components/TaskItem.tsx";
+import {Header} from "@/components/Header.tsx";
+import {ScrollArea} from "@/components/ui/scroll-area.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
+import {TaskItem} from "@/components/TaskItem.tsx";
 import {useState} from "react";
 import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Tag} from "@/app/ui/models/Tag.ts";
-import {TaskCreateModal, type AddTaskInput} from "@/app/ui/components/TaskCreateModal.tsx";
+import {TaskCreateModal, type AddTaskInput} from "@/components/TaskCreateModal.tsx";
 import type {TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
 type MainLayoutProps = {

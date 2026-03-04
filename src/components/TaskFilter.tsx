@@ -1,13 +1,13 @@
-import {Badge} from "@/app/ui/components/ui/badge.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
 import {ChevronRight, Plus, SortAsc} from "lucide-react";
-import {Separator} from "@/app/ui/components/ui/separator.tsx";
-import {Button} from "@/app/ui/components/ui/button.tsx";
+import {Separator} from "@/components/ui/separator.tsx";
+import {Button} from "@/components/ui/button.tsx";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger
-} from "@/app/ui/components/ui/dropdown-menu.tsx";
+} from "@/components/ui/dropdown-menu.tsx";
 import {TASK_SORTING_LABEL, type TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
 export function TaskFilter({currentSorting, sortingList, onSortingChanged}: {

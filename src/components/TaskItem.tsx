@@ -1,7 +1,7 @@
-import {Checkbox} from "@/app/ui/components/ui/checkbox.tsx";
-import {Badge} from "@/app/ui/components/ui/badge.tsx";
+import {Checkbox} from "@/components/ui/checkbox.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
 import {Bookmark, Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
-import {Button} from "@/app/ui/components/ui/button.tsx";
+import {Button} from "@/components/ui/button.tsx";
 import {Priority} from "@/app/domain/entities/Priority.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 

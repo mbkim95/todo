@@ -3,9 +3,9 @@ import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Tag} from "@/app/ui/models/Tag.ts";
 import type {Priority as PriorityType} from "@/app/domain/entities/Priority.ts";
 import {Priority} from "@/app/domain/entities/Priority.ts";
-import {Input} from "@/app/ui/components/ui/input.tsx";
+import {Input} from "@/components/ui/input.tsx";
 import {useCreateModalForm} from "@/app/hooks/useCreateModalForm.ts";
-import {CreateModalShell} from "@/app/ui/components/CreateModalShell.tsx";
+import {CreateModalShell} from "@/components/CreateModalShell.tsx";
 
 export interface AddTaskInput {
     title: string;

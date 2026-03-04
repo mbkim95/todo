@@ -1,5 +1,5 @@
 import {type ReactNode} from "react";
-import {Button} from "@/app/ui/components/ui/button.tsx";
+import {Button} from "@/components/ui/button.tsx";
 
 export interface CreateModalShellProps {
     title: string;

@@ -1,7 +1,7 @@
-import {SearchBar} from "@/app/ui/components/SearchBar.tsx";
-import {Button} from "@/app/ui/components/ui/button.tsx";
+import {SearchBar} from "@/components/SearchBar.tsx";
+import {Button} from "@/components/ui/button.tsx";
 import {Plus} from "lucide-react";
-import {TaskFilter} from "@/app/ui/components/TaskFilter.tsx";
+import {TaskFilter} from "@/components/TaskFilter.tsx";
 import type {TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 
 export function Header({currentSorting, sortingList, onSortingChanged, onCreateClick}: {

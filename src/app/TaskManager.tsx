@@ -1,10 +1,10 @@
-import {SideBar} from "@/app/ui/components/SideBar.tsx";
-import {MainLayout} from "@/app/ui/components/MainLayout.tsx";
+import {SideBar} from "@/components/SideBar.tsx";
+import {MainLayout} from "@/components/MainLayout.tsx";
 import {useTaskManager} from "@/app/hooks/useTaskManager.ts";
 import {sortTasks, TASK_SORTING, type TaskSorting} from "@/app/ui/models/TaskSorting.ts";
 import {useMemo, useState} from "react";
 import type {Folder} from "@/app/ui/models/Folder.ts";
-import {Toaster} from "@/app/ui/components/ui/sonner.tsx";
+import {Toaster} from "@/components/ui/sonner.tsx";
 
 export function TaskManager() {
     const {folders, tags, tasks, addFolder, removeFolder, addTask, updateTask, removeTask} = useTaskManager();

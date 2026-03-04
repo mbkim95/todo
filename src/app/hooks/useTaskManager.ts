@@ -25,6 +25,7 @@ type Action =
     | { type: 'update_task'; task: Task }
     | { type: 'remove_task'; taskId: string }
     | { type: 'add_folder'; title: string }
+    | { type: 'remove_folder'; folderId: string }
 
 function reducer(state: State, action: Action): State {
     switch (action.type) {
@@ -112,6 +113,24 @@ function reducer(state: State, action: Action): State {
                 folders: {...state.folders, [id]: newFolder}
             };
         }
+        case 'remove_folder': {
+            const folderId = action.folderId;
+            const targetFolder = state.folders[folderId];
+            if (!targetFolder || !targetFolder.canRemove) return state;
+
+            const nextFolders = {...state.folders};
+            delete nextFolders[folderId];
+
+            const nextTasks = Object.fromEntries(
+                Object.entries(state.tasks).filter(([, task]) => task.folderId !== folderId)
+            );
+
+            return {
+                ...state,
+                folders: nextFolders,
+                tasks: nextTasks,
+            };
+        }
         default:
             return state;
     }
@@ -152,11 +171,16 @@ export function useTaskManager() {
         dispatch({type: 'add_folder', title: title})
     }
 
+    const removeFolder = (folderId: string) => {
+        dispatch({type: 'remove_folder', folderId});
+    };
+
     return {
         folders,
         tags,
         tasks,
         addFolder,
+        removeFolder,
         addTask,
         updateTask,
         removeTask,

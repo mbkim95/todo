@@ -15,6 +15,7 @@ type MainLayoutProps = {
     tags: Tag[],
     onTaskChanged: (task: Task) => void,
     onTaskAdded: (input: AddTaskInput) => void,
+    onTaskRemoved: (taskId: string) => void,
     currentSorting: TaskSorting,
     sortingList: TaskSorting[],
     onSortingChanged: (sorting: TaskSorting) => void,
@@ -27,6 +28,7 @@ export function MainLayout(
         tags,
         onTaskChanged,
         onTaskAdded,
+        onTaskRemoved,
         currentSorting,
         sortingList,
         onSortingChanged,
@@ -57,7 +59,12 @@ export function MainLayout(
                     </h2>
 
                     {tasks.map((task) => (
-                        <TaskItem key={task.id} task={task} onTaskChanged={onTaskChanged}/>
+                        <TaskItem
+                            key={task.id}
+                            task={task}
+                            onTaskChanged={onTaskChanged}
+                            onTaskRemoved={onTaskRemoved}
+                        />
                     ))}
                 </div>
             </ScrollArea>

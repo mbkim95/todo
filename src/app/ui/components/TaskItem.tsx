@@ -5,9 +5,14 @@ import {Button} from "@/app/ui/components/ui/button.tsx";
 import {Priority} from "@/app/domain/entities/Priority.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 
-export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (task: Task) => void }) {
+export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
+    task: Task,
+    onTaskChanged: (task: Task) => void,
+    onTaskRemoved: (taskId: string) => void
+}) {
     return (
-        <div className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
+        <div
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
             <Checkbox
                 id={`task-${task.id}`}
                 className="w-5 h-5 rounded-md"
@@ -51,18 +56,28 @@ export function TaskItem({task, onTaskChanged}: { task: Task, onTaskChanged: (ta
 
             <div
                 className="flex shrink-0 items-center gap-1 opacity-0 transition-all translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
-                <Button variant="ghost" size="icon"
-                        className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                >
                     <Edit2 className="w-4 h-4"/>
                 </Button>
-                <Button variant="ghost" size="icon"
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    onClick={() => onTaskRemoved(task.id)}
+                >
                     <Trash2 className="w-4 h-4"/>
                 </Button>
 
             </div>
-            <Button variant="ghost" size="icon"
-                    className="h-8 w-8 text-muted-foreground hover:text-primary">
+            <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-muted-foreground hover:text-primary"
+            >
                 <Bookmark className="w-4 h-4"/>
             </Button>
         </div>

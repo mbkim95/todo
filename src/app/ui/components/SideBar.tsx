@@ -1,5 +1,15 @@
-import type {LucideIcon} from "lucide-react";
-import {Bookmark, CheckCircle2, Clock, Edit2, FolderPlus, LayoutGrid, MoreHorizontal, Trash2} from "lucide-react";
+import {
+    Bookmark,
+    CheckCircle2,
+    Clock,
+    Edit2,
+    FolderPlus,
+    LayoutGrid,
+    type LucideIcon,
+    MoreHorizontal,
+    Trash2,
+    Trash2Icon
+} from "lucide-react";
 import {Button} from "@/app/ui/components/ui/button.tsx";
 import {
     DropdownMenu,
@@ -15,8 +25,26 @@ import type {Folder} from "@/app/ui/models/Folder.ts";
 import type {Task} from "@/app/ui/models/Task.ts";
 import {useState} from "react";
 import {FolderCreateModal} from "@/app/ui/components/FolderCreateModal.tsx";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogMedia,
+    AlertDialogTitle
+} from "@/app/ui/components/ui/alert-dialog.tsx";
+import {toast} from "sonner";
 
-type SideBarProps = { folders: Folder[], tags: Tag[], tasks: Task[], onFolderCreated: (title: string) => void };
+type SideBarProps = {
+    folders: Folder[],
+    tags: Tag[],
+    tasks: Task[],
+    onFolderCreated: (title: string) => void,
+    onFolderDeleteButtonClick: (folder: Folder) => void,
+};
 
 type SmartViewButtonProps = {
     icon: LucideIcon,
@@ -51,7 +79,7 @@ function SmartViewButton({icon: Icon, label, count, active = false}: SmartViewBu
     );
 }
 
-function FolderRow({folder}: { folder: Folder }) {
+function FolderRow({folder, onDeleteButtonClick}: { folder: Folder, onDeleteButtonClick: (folder: Folder) => void }) {
     return (
         <div
             className="group flex h-9 w-full cursor-pointer items-center justify-between rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
@@ -77,7 +105,10 @@ function FolderRow({folder}: { folder: Folder }) {
                         {folder.canRemove && (
                             <>
                                 <DropdownMenuSeparator/>
-                                <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive">
+                                <DropdownMenuItem
+                                    className="gap-2 text-destructive focus:text-destructive"
+                                    onClick={() => onDeleteButtonClick(folder)}
+                                >
                                     <Trash2 className="w-3.5 h-3.5"/>
                                     삭제
                                 </DropdownMenuItem>
@@ -90,16 +121,83 @@ function FolderRow({folder}: { folder: Folder }) {
     );
 }
 
-export function SideBar({folders, tags, tasks, onFolderCreated}: SideBarProps) {
+function FolderDeleteAlertDialog({open, folder, onOpenChange, onConfirm}: {
+    open: boolean;
+    folder: Folder | null;
+    onOpenChange: (open: boolean) => void;
+    onConfirm: (folder: Folder) => void;
+}) {
+    return (
+        <AlertDialog open={open} onOpenChange={onOpenChange}>
+            <AlertDialogContent size="sm">
+                <AlertDialogHeader>
+                    <AlertDialogMedia>
+                        <Trash2Icon/>
+                    </AlertDialogMedia>
+                    <AlertDialogTitle>폴더 삭제</AlertDialogTitle>
+                </AlertDialogHeader>
+                <AlertDialogDescription>
+                    {folder
+                        ? `'${folder.title}' 폴더를 삭제하시겠습니까?`
+                        : "삭제하시겠습니까?"}
+                </AlertDialogDescription>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>아니오</AlertDialogCancel>
+                    <AlertDialogAction
+                        variant="destructive"
+                        onClick={() => {
+                            if (!folder) return;
+
+                            if (folder.taskCount > 0) {
+                                toast.error("폴더를 비워주세요", {
+                                    duration: 3000,
+                                })
+                                return;
+                            }
+
+                            onConfirm(folder);
+                        }}
+                    >
+                        예
+                    </AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+}
+
+export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteButtonClick}: SideBarProps) {
     const [isFolderCreateModalOpen, setFolderCreateModalOpen] = useState(false);
+    const [isFolderDeleteModalOpen, setIsFolderDeleteModalOpen] = useState(false);
+    const [selectedFolderForDelete, setSelectedFolderForDelete] = useState<Folder | null>(null);
 
     const handleSubmit = (input: string) => {
         setFolderCreateModalOpen(false);
         onFolderCreated(input)
     }
 
+    const handleFolderDeleteButtonClick = (folder: Folder) => {
+        setSelectedFolderForDelete(folder);
+        setIsFolderDeleteModalOpen(true);
+    }
+
     return (
         <aside className="w-72 border-r bg-card shadow-sm">
+            <FolderDeleteAlertDialog
+                open={isFolderDeleteModalOpen}
+                folder={selectedFolderForDelete}
+                onOpenChange={(open) => {
+                    setIsFolderDeleteModalOpen(open);
+                    if (!open) {
+                        setSelectedFolderForDelete(null);
+                    }
+                }}
+                onConfirm={(folder) => {
+                    onFolderDeleteButtonClick(folder);
+                    setSelectedFolderForDelete(null);
+                }}
+            />
+
             <div className="p-6">
                 <div className="flex items-center gap-2.5 px-1 mb-8">
                     <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-md">
@@ -125,13 +223,21 @@ export function SideBar({folders, tags, tasks, onFolderCreated}: SideBarProps) {
                             </Button>
 
                             {isFolderCreateModalOpen &&
-                                <FolderCreateModal onClose={() => setFolderCreateModalOpen(false)}
-                                                   onSubmit={handleSubmit}/>
+                                <FolderCreateModal
+                                    onClose={() => setFolderCreateModalOpen(false)}
+                                    onSubmit={handleSubmit}
+                                />
                             }
                         </div>
                         <ScrollArea className="h-55">
                             <div className="space-y-1">
-                                {folders.map((folder) => <FolderRow key={folder.id} folder={folder}/>)}
+                                {folders.map((folder) => (
+                                    <FolderRow
+                                        key={folder.id}
+                                        folder={folder}
+                                        onDeleteButtonClick={handleFolderDeleteButtonClick}
+                                    />))
+                                }
                             </div>
                         </ScrollArea>
                     </section>

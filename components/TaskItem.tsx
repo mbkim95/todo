@@ -1,9 +1,9 @@
-import {Checkbox} from "./ui/checkbox.tsx";
-import {Badge} from "./ui/badge.tsx";
+import {Checkbox} from "./ui/checkbox";
+import {Badge} from "./ui/badge";
 import {Bookmark, Calendar, Edit2, Hash, Inbox, Trash2} from "lucide-react";
-import {Button} from "./ui/button.tsx";
-import {Priority} from "../features/domain/entities/Priority.ts";
-import type {Task} from "../features/ui/models/Task.ts";
+import {Button} from "./ui/button";
+import {Priority} from "../features/domain/entities/Priority";
+import type {Task} from "../features/ui/models/Task";
 
 export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
     task: Task,

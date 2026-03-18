@@ -1,6 +1,6 @@
-import type {FolderEntity} from "../domain/entities/FolderEntity.ts";
-import type {TagEntity} from "../domain/entities/TagEntity.ts";
-import type {TaskEntity} from "../domain/entities/TaskEntity.ts";
+import type {FolderEntity} from "../domain/entities/FolderEntity";
+import type {TagEntity} from "../domain/entities/TagEntity";
+import type {TaskEntity} from "../domain/entities/TaskEntity";
 
 export interface StorageState {
     folders: Record<string, FolderEntity>;

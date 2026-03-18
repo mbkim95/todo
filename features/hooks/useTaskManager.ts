@@ -1,11 +1,11 @@
 'use client'
 
 import {useEffect, useMemo, useReducer} from "react";
-import type {Task} from "../ui/models/Task.ts";
-import type {TaskEntity} from "../domain/entities/TaskEntity.ts";
-import type {Priority} from "../domain/entities/Priority.ts";
-import type {FolderEntity} from "../domain/entities/FolderEntity.ts";
-import type {StorageState} from "../storage/schema.ts";
+import type {Task} from "../ui/models/Task";
+import type {TaskEntity} from "../domain/entities/TaskEntity";
+import type {Priority} from "../domain/entities/Priority";
+import type {FolderEntity} from "../domain/entities/FolderEntity";
+import type {StorageState} from "../storage/schema";
 import {formatDateText, generateUUID} from "./utils";
 import {loadState, saveState} from "../storage/stateStorage";
 import {folderSelectors} from "../domain/selector/folderSelectors";

@@ -3,8 +3,8 @@
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
-import { cn } from "../../lib/utils.ts"
-import {Button} from "./button.tsx";
+import { cn } from "../../lib/utils"
+import {Button} from "./button";
 
 function AlertDialog({
   ...props

@@ -1,7 +1,7 @@
 'use client'
 
 import {useMemo, useState} from "react";
-import type {Folder} from "./ui/models/Folder.ts";
+import type {Folder} from "./ui/models/Folder";
 import {sortTasks, TASK_SORTING, TaskSorting} from "./ui/models/TaskSorting";
 import {useTaskManager} from "./hooks/useTaskManager";
 import {SideBar} from "../components/SideBar";

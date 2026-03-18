@@ -1,8 +1,8 @@
-import type {TaskEntity} from "../entities/TaskEntity.ts";
-import type {Task} from "../../ui/models/Task.ts";
-import type {TagEntity} from "../entities/TagEntity.ts";
-import type {FolderEntity} from "../entities/FolderEntity.ts";
-import {PRIORITY_LABEL} from "../entities/Priority.ts";
+import type {TaskEntity} from "../entities/TaskEntity";
+import type {Task} from "../../ui/models/Task";
+import type {TagEntity} from "../entities/TagEntity";
+import type {FolderEntity} from "../entities/FolderEntity";
+import {PRIORITY_LABEL} from "../entities/Priority";
 
 const toMap = <T extends { id: string }>(items: T[]) => Object.fromEntries(items.map(item => [item.id, item]));
 

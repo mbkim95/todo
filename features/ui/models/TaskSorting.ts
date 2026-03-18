@@ -1,4 +1,4 @@
-import type {Task} from "./Task.ts";
+import type {Task} from "./Task";
 
 export const TASK_SORTING = {
     LATEST_CREATED: 'latestCreated',

@@ -1,6 +1,6 @@
-import type {FolderEntity} from "../entities/FolderEntity.ts";
-import type {TaskEntity} from "../entities/TaskEntity.ts";
-import type {Folder} from "../../ui/models/Folder.ts";
+import type {FolderEntity} from "../entities/FolderEntity";
+import type {TaskEntity} from "../entities/TaskEntity";
+import type {Folder} from "../../ui/models/Folder";
 
 export function folderSelectors(
     foldersById: Record<string, FolderEntity>,

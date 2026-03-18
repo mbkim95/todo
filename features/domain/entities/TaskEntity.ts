@@ -1,4 +1,4 @@
-import type {Priority} from "./Priority.ts";
+import type {Priority} from "./Priority";
 
 export interface TaskEntity {
     id: string,

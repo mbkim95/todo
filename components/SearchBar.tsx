@@ -1,5 +1,5 @@
 import {Search} from "lucide-react";
-import {Input} from "./ui/input.tsx";
+import {Input} from "./ui/input";
 
 export function SearchBar() {
     return (

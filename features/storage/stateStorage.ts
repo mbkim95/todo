@@ -1,4 +1,4 @@
-import type {FolderEntity} from "../domain/entities/FolderEntity.ts";
+import type {FolderEntity} from "../domain/entities/FolderEntity";
 import {STORAGE_KEY, StorageState} from "./schema";
 import {generateUUID} from "../hooks/utils";
 

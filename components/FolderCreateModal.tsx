@@ -1,6 +1,6 @@
-import {Input} from "./ui/input.tsx";
-import {useCreateModalForm} from "../features/hooks/useCreateModalForm.ts";
-import {CreateModalShell} from "./CreateModalShell.tsx";
+import {Input} from "./ui/input";
+import {useCreateModalForm} from "../features/hooks/useCreateModalForm";
+import {CreateModalShell} from "./CreateModalShell";
 
 export function FolderCreateModal(
     {

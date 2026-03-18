@@ -1,8 +1,8 @@
-import type {TaskEntity} from "../entities/TaskEntity.ts";
-import type {FolderEntity} from "../entities/FolderEntity.ts";
-import type {TagEntity} from "../entities/TagEntity.ts";
-import type {Task} from "../../ui/models/Task.ts";
-import {PRIORITY_LABEL} from "../entities/Priority.ts";
+import type {TaskEntity} from "../entities/TaskEntity";
+import type {FolderEntity} from "../entities/FolderEntity";
+import type {TagEntity} from "../entities/TagEntity";
+import type {Task} from "../../ui/models/Task";
+import {PRIORITY_LABEL} from "../entities/Priority";
 
 export function toTask(
     entity: TaskEntity,

@@ -12,9 +12,9 @@ import {
     Trash2,
     Trash2Icon
 } from "lucide-react";
-import type {Tag} from "../features/ui/models/Tag.ts";
-import type {Folder} from "../features/ui/models/Folder.ts";
-import type {Task} from "../features/ui/models/Task.ts";
+import type {Tag} from "../features/ui/models/Tag";
+import type {Folder} from "../features/ui/models/Folder";
+import type {Task} from "../features/ui/models/Task";
 import {useState} from "react";
 import {toast} from "sonner";
 import {Button} from "./ui/button";

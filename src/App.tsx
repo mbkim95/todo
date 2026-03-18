@@ -1,4 +1,4 @@
-import {TaskManager} from "../features/TaskManager.tsx";
+import {TaskManager} from "../features/TaskManager";
 
 function App() {
     return (

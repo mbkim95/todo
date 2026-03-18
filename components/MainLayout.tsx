@@ -1,10 +1,10 @@
 'use client'
 
-import type {Task} from "../features/ui/models/Task.ts";
+import type {Task} from "../features/ui/models/Task";
 import {useState} from "react";
-import type {Folder} from "../features/ui/models/Folder.ts";
-import type {Tag} from "../features/ui/models/Tag.ts";
-import type {TaskSorting} from "../features/ui/models/TaskSorting.ts";
+import type {Folder} from "../features/ui/models/Folder";
+import type {Tag} from "../features/ui/models/Tag";
+import type {TaskSorting} from "../features/ui/models/TaskSorting";
 import {AddTaskInput, TaskCreateModal} from "./TaskCreateModal";
 import {Header} from "./Header";
 import {Badge} from "./ui/badge";

@@ -1,5 +1,5 @@
-import type {TagEntity} from "../entities/TagEntity.ts";
-import type {Tag} from "../../ui/models/Tag.ts";
+import type {TagEntity} from "../entities/TagEntity";
+import type {Tag} from "../../ui/models/Tag";
 
 export function tagSelectors(
     tagsById: Record<string, TagEntity>,

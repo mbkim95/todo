@@ -1,6 +1,6 @@
 import type {FolderEntity} from "../domain/entities/FolderEntity.ts";
-import {STORAGE_KEY, type StorageState} from "./schema.ts";
-import {generateUUID} from "../hooks/utils.ts";
+import {STORAGE_KEY, StorageState} from "./schema";
+import {generateUUID} from "../hooks/utils";
 
 function createDefaultState(): StorageState {
     const defaultFolder: FolderEntity = {
@@ -40,8 +40,30 @@ function isAnyState(value: unknown): value is StorageState {
         && isRecord(value.tasks);
 }
 
+function getBrowserStorage(): Storage | undefined {
+    if (typeof window === "undefined") return undefined;
+
+    const storage = window.localStorage;
+    if (
+        !storage
+        || typeof storage.getItem !== "function"
+        || typeof storage.setItem !== "function"
+    ) {
+        return undefined;
+    }
+
+    return storage;
+}
+
 export function loadState(): StorageState {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    // NOTE: 현재는 렌더 시점 호출을 방어하기 위해 storage 접근 가능 여부를 먼저 확인한다.
+    // 추후 useTaskManager가 useEffect hydration으로 바뀌면 이 함수는 순수 browser-read 역할로 단순화할 수 있다.
+    const storage = getBrowserStorage();
+    if (!storage) {
+        return createDefaultState();
+    }
+
+    const raw = storage.getItem(STORAGE_KEY);
     const parsed = safeParse(raw);
     if (isAnyState(parsed)) {
         return parsed;
@@ -53,8 +75,13 @@ export function loadState(): StorageState {
 }
 
 export function saveState(state: StorageState): boolean {
+    const storage = getBrowserStorage();
+    if (!storage) {
+        return false;
+    }
+
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        storage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
     } catch (e) {
         console.error("state save failed", e);

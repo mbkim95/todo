@@ -1,6 +1,5 @@
-@import "../node_modules/tailwindcss/dist/lib.d.mts";
+@import "tailwindcss";
 @import "../node_modules/tw-animate-css/dist/tw-animate.css";
-@import "tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,14 +1,16 @@
+'use client'
+
 import {useEffect, useMemo, useReducer} from "react";
-import {toTask} from "../domain/mapper/taskViewMapper.ts";
-import {folderSelectors} from "../domain/selector/folderSelectors.ts";
-import {tagSelectors} from "../domain/selector/tagSelectors.ts";
-import {loadState, saveState} from "../storage/stateStorage.ts";
 import type {Task} from "../ui/models/Task.ts";
-import {formatDateText, generateUUID} from "./utils.ts";
 import type {TaskEntity} from "../domain/entities/TaskEntity.ts";
 import type {Priority} from "../domain/entities/Priority.ts";
 import type {FolderEntity} from "../domain/entities/FolderEntity.ts";
 import type {StorageState} from "../storage/schema.ts";
+import {formatDateText, generateUUID} from "./utils";
+import {loadState, saveState} from "../storage/stateStorage";
+import {folderSelectors} from "../domain/selector/folderSelectors";
+import {tagSelectors} from "../domain/selector/tagSelectors";
+import {toTask} from "../domain/mapper/taskViewMapper";
 
 export interface CreateTaskInput {
     title: string;
@@ -137,6 +139,7 @@ function reducer(state: State, action: Action): State {
 }
 
 export function useTaskManager() {
+    // TODO: 초기 렌더에서 storage를 읽지 않고 useEffect에서 localStorage 값을 hydrate하도록 수정 필요
     const [state, dispatch] = useReducer(reducer, undefined, loadState);
 
     useEffect(() => {

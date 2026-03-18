@@ -1,3 +1,5 @@
+'use client'
+
 import {
     Bookmark,
     CheckCircle2,
@@ -10,33 +12,29 @@ import {
     Trash2,
     Trash2Icon
 } from "lucide-react";
-import {Button} from "./ui/button.tsx";
+import type {Tag} from "../features/ui/models/Tag.ts";
+import type {Folder} from "../features/ui/models/Folder.ts";
+import type {Task} from "../features/ui/models/Task.ts";
+import {useState} from "react";
+import {toast} from "sonner";
+import {Button} from "./ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger
-} from "./ui/dropdown-menu.tsx";
-import {ScrollArea} from "./ui/scroll-area.tsx";
-import {Badge} from "./ui/badge.tsx";
-import type {Tag} from "../features/ui/models/Tag.ts";
-import type {Folder} from "../features/ui/models/Folder.ts";
-import type {Task} from "../features/ui/models/Task.ts";
-import {useState} from "react";
-import {FolderCreateModal} from "./FolderCreateModal.tsx";
+} from "./ui/dropdown-menu";
 import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
+    AlertDialog, AlertDialogAction, AlertDialogCancel,
+    AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogMedia,
     AlertDialogTitle
-} from "./ui/alert-dialog.tsx";
-import {toast} from "sonner";
+} from "./ui/alert-dialog";
+import {FolderCreateModal} from "./FolderCreateModal";
+import {ScrollArea} from "./ui/scroll-area";
+import {Badge} from "./ui/badge";
 
 type SideBarProps = {
     folders: Folder[],

@@ -1,13 +1,15 @@
+'use client'
+
 import type {Task} from "../features/ui/models/Task.ts";
-import {Header} from "./Header.tsx";
-import {ScrollArea} from "./ui/scroll-area.tsx";
-import {Badge} from "./ui/badge.tsx";
-import {TaskItem} from "./TaskItem.tsx";
 import {useState} from "react";
 import type {Folder} from "../features/ui/models/Folder.ts";
 import type {Tag} from "../features/ui/models/Tag.ts";
-import {TaskCreateModal, type AddTaskInput} from "./TaskCreateModal.tsx";
 import type {TaskSorting} from "../features/ui/models/TaskSorting.ts";
+import {AddTaskInput, TaskCreateModal} from "./TaskCreateModal";
+import {Header} from "./Header";
+import {Badge} from "./ui/badge";
+import {ScrollArea} from "./ui/scroll-area";
+import {TaskItem} from "./TaskItem";
 
 type MainLayoutProps = {
     tasks: Task[],

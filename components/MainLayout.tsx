@@ -1,71 +1,49 @@
 'use client'
 
-import type {Task} from "../features/ui/models/Task";
 import {useState} from "react";
-import type {Folder} from "../features/ui/models/Folder";
-import type {Tag} from "../features/ui/models/Tag";
-import type {TaskSorting} from "../features/ui/models/TaskSorting";
-import {AddTaskInput, TaskCreateModal} from "./TaskCreateModal";
+import {TaskCreateModal} from "./TaskCreateModal";
 import {Header} from "./Header";
 import {Badge} from "./ui/badge";
 import {ScrollArea} from "./ui/scroll-area";
 import {TaskItem} from "./TaskItem";
+import type {MainLayoutActions, MainLayoutView} from "../features/hooks/useTaskManagerView";
 
 type MainLayoutProps = {
-    tasks: Task[],
-    folders: Folder[],
-    tags: Tag[],
-    onTaskChanged: (task: Task) => void,
-    onTaskAdded: (input: AddTaskInput) => void,
-    onTaskRemoved: (taskId: string) => void,
-    currentSorting: TaskSorting,
-    sortingList: TaskSorting[],
-    onSortingChanged: (sorting: TaskSorting) => void,
+    view: MainLayoutView;
+    actions: MainLayoutActions;
 };
 
-export function MainLayout(
-    {
-        tasks,
-        folders,
-        tags,
-        onTaskChanged,
-        onTaskAdded,
-        onTaskRemoved,
-        currentSorting,
-        sortingList,
-        onSortingChanged,
-    }: MainLayoutProps) {
+export function MainLayout({view, actions}: MainLayoutProps) {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
 
     return (
         <main className="flex-1 flex flex-col bg-background/50">
             <Header
-                currentSorting={currentSorting}
-                sortingList={sortingList}
-                onSortingChanged={onSortingChanged}
+                sorting={view.sorting}
+                onSortingChanged={actions.changeSorting}
                 onCreateClick={() => setIsCreateOpen((prev) => !prev)}
             />
 
             {isCreateOpen && <TaskCreateModal
-                folders={folders}
-                tags={tags}
+                options={{folders: view.folders, tags: view.tags}}
                 onClose={() => setIsCreateOpen(false)}
-                onSubmit={onTaskAdded}
+                onSubmit={actions.createTask}
             />}
 
             <ScrollArea className="flex-1">
                 <div className="mx-auto p-8 space-y-4">
                     <h2 className="mb-6 flex items-center gap-2 text-lg font-bold">
                         전체 할 일
-                        <Badge variant="secondary" className="font-bold">{tasks.length}</Badge>
+                        <Badge variant="secondary" className="font-bold">{view.tasks.length}</Badge>
                     </h2>
 
-                    {tasks.map((task) => (
+                    {view.tasks.map((task) => (
                         <TaskItem
                             key={task.id}
                             task={task}
-                            onTaskChanged={onTaskChanged}
-                            onTaskRemoved={onTaskRemoved}
+                            onToggleCompletion={actions.toggleTaskCompletion}
+                            onToggleBookmark={actions.toggleTaskBookmark}
+                            onRemove={actions.removeTask}
                         />
                     ))}
                 </div>

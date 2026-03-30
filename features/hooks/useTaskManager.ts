@@ -1,7 +1,6 @@
 'use client'
 
 import {useEffect, useMemo, useReducer, useRef} from "react";
-import type {Task} from "../ui/models/Task";
 import type {TaskEntity} from "../domain/entities/TaskEntity";
 import type {Priority} from "../domain/entities/Priority";
 import type {FolderEntity} from "../domain/entities/FolderEntity";
@@ -24,17 +23,18 @@ type State = StorageState
 
 type Action =
     | { type: 'hydrate'; state: State }
-    | { type: 'add_task'; input: CreateTaskInput }
-    | { type: 'update_task'; task: Task }
+    | { type: 'create_task'; input: CreateTaskInput }
+    | { type: 'toggle_task_completion'; taskId: string }
+    | { type: 'toggle_task_bookmark'; taskId: string }
     | { type: 'remove_task'; taskId: string }
-    | { type: 'add_folder'; title: string }
+    | { type: 'create_folder'; title: string }
     | { type: 'remove_folder'; folderId: string }
 
 function reducer(state: State, action: Action): State {
     switch (action.type) {
         case 'hydrate':
             return action.state;
-        case 'add_task': {
+        case 'create_task': {
             const title = action.input.title.trim();
             if (!title) return state;
 
@@ -44,7 +44,7 @@ function reducer(state: State, action: Action): State {
                 id,
                 title,
                 isDone: false,
-                priority: action.input.priority as Task["priority"],
+                priority: action.input.priority,
                 folderId,
                 tagIds: action.input.tagIds ?? [],
                 dueDate: action.input.dueDate,
@@ -71,21 +71,32 @@ function reducer(state: State, action: Action): State {
                 },
             };
         }
-        case 'update_task': {
-            const task = action.task;
-            const current = state.tasks[task.id];
+        case 'toggle_task_completion': {
+            const current = state.tasks[action.taskId];
             if (!current) return state;
 
             return {
                 ...state,
                 tasks: {
                     ...state.tasks,
-                    [task.id]: {
+                    [action.taskId]: {
                         ...current,
-                        title: task.title,
-                        isDone: task.isDone,
-                        priority: task.priority,
-                        isBookmarked: task.isBookmarked,
+                        isDone: !current.isDone,
+                    },
+                },
+            };
+        }
+        case 'toggle_task_bookmark': {
+            const current = state.tasks[action.taskId];
+            if (!current) return state;
+
+            return {
+                ...state,
+                tasks: {
+                    ...state.tasks,
+                    [action.taskId]: {
+                        ...current,
+                        isBookmarked: !current.isBookmarked,
                     },
                 },
             };
@@ -99,7 +110,7 @@ function reducer(state: State, action: Action): State {
 
             return {...state, tasks: nextTasks};
         }
-        case 'add_folder': {
+        case 'create_folder': {
             const title = action.title;
             const folderName = title.trim();
 
@@ -170,20 +181,24 @@ export function useTaskManager() {
         return Object.values(state.tasks).map(t => toTask(t, foldersById, tagsById, formatDateText));
     }, [state.folders, state.tags, state.tasks]);
 
-    const updateTask = (task: Task) => {
-        dispatch({type: 'update_task', task: task})
+    const toggleTaskCompletion = (taskId: string) => {
+        dispatch({type: 'toggle_task_completion', taskId});
+    };
+
+    const toggleTaskBookmark = (taskId: string) => {
+        dispatch({type: 'toggle_task_bookmark', taskId});
     };
 
     const removeTask = (taskId: string) => {
-        dispatch({type: 'remove_task', taskId: taskId})
+        dispatch({type: 'remove_task', taskId})
     };
 
-    const addTask = (input: CreateTaskInput) => {
-        dispatch({type: 'add_task', input: input})
+    const createTask = (input: CreateTaskInput) => {
+        dispatch({type: 'create_task', input})
     };
 
-    const addFolder = (title: string) => {
-        dispatch({type: 'add_folder', title: title})
+    const createFolder = (title: string) => {
+        dispatch({type: 'create_folder', title})
     }
 
     const removeFolder = (folderId: string) => {
@@ -194,10 +209,11 @@ export function useTaskManager() {
         folders,
         tags,
         tasks,
-        addFolder,
+        createFolder,
         removeFolder,
-        addTask,
-        updateTask,
+        createTask,
+        toggleTaskCompletion,
+        toggleTaskBookmark,
         removeTask,
     };
 }

@@ -18,15 +18,14 @@ export function useCreateModalForm<T>(
     const close = () => {
         reset();
         onClose();
-    }
+    };
 
     const submit = () => {
-        console.log('submit');
         if (!validate(form)) return;
 
         onSubmit(form);
         close();
-    }
+    };
 
     return {form, setForm, reset, close, submit};
 }

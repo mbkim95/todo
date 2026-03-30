@@ -1,4 +1,3 @@
-import type {Task} from "../features/ui/models/Task";
 import type {Folder} from "../features/ui/models/Folder";
 import type {Tag} from "../features/ui/models/Tag";
 import type {Priority as PriorityType} from "../features/domain/entities/Priority";
@@ -6,14 +5,7 @@ import {Priority} from "../features/domain/entities/Priority";
 import {Input} from "./ui/input";
 import {useCreateModalForm} from "../features/hooks/useCreateModalForm";
 import {CreateModalShell} from "./CreateModalShell";
-
-export interface AddTaskInput {
-    title: string;
-    folderId: string;
-    tagIds?: string[];
-    priority: Task["priority"];
-    dueDate: string;
-}
+import type {CreateTaskInput} from "../features/hooks/useTaskManager";
 
 function todayDate(): string {
     const now = new Date();
@@ -27,28 +19,35 @@ const toPriority = (value: string): PriorityType => {
     return Priority.Medium;
 }
 
+function getInitialFolderId(folders: Folder[]): string {
+    return folders[0]?.id ?? "";
+}
+
 export function TaskCreateModal(
     {
-        folders,
-        tags,
+        options,
         onClose,
         onSubmit,
     }: {
-        folders: Folder[];
-        tags: Tag[];
+        options: {
+            folders: Folder[];
+            tags: Tag[];
+        };
         onClose: () => void;
-        onSubmit: (input: AddTaskInput) => void;
+        onSubmit: (input: CreateTaskInput) => void;
     },
 ) {
+    const {folders, tags} = options;
+
     const {form, setForm, close, submit} = useCreateModalForm({
         initialValue: {
             title: "",
             priority: Priority.Medium as PriorityType,
-            folderId: folders[0].id,
+            folderId: getInitialFolderId(folders),
             tagIds: [],
             dueDate: todayDate()
         },
-        validate: (t) => t.title.trim().length > 0,
+        validate: (t) => t.title.trim().length > 0 && Boolean(t.folderId),
         onSubmit: (t) => onSubmit({
             title: t.title.trim(),
             folderId: t.folderId,

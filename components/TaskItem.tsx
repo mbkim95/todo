@@ -5,11 +5,14 @@ import {Button} from "./ui/button";
 import {Priority} from "../features/domain/entities/Priority";
 import type {Task} from "../features/ui/models/Task";
 
-export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
-    task: Task,
-    onTaskChanged: (task: Task) => void,
-    onTaskRemoved: (taskId: string) => void
-}) {
+export interface TaskItemProps {
+    task: Task;
+    onToggleCompletion: (taskId: string) => void;
+    onToggleBookmark: (taskId: string) => void;
+    onRemove: (taskId: string) => void;
+}
+
+export function TaskItem({task, onToggleCompletion, onToggleBookmark, onRemove}: TaskItemProps) {
     return (
         <div
             className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
@@ -17,10 +20,7 @@ export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
                 id={`task-${task.id}`}
                 className="w-5 h-5 rounded-md"
                 checked={task.isDone}
-                onCheckedChange={() => {
-                    const newTask = {...task, isDone: !task.isDone};
-                    onTaskChanged(newTask);
-                }}
+                onCheckedChange={() => onToggleCompletion(task.id)}
             />
 
             <div className="flex-1 space-y-1.5 min-w-0">
@@ -42,7 +42,7 @@ export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
                         {task.folderTitle}
                     </div>
                     {task.tagTitles.map((tag) => (
-                        <div className="flex items-center gap-1.5 text-xs text-primary font-bold">
+                        <div key={tag} className="flex items-center gap-1.5 text-xs text-primary font-bold">
                             <Hash className="w-3 h-3"/>
                             {tag}
                         </div>
@@ -67,7 +67,7 @@ export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                    onClick={() => onTaskRemoved(task.id)}
+                    onClick={() => onRemove(task.id)}
                 >
                     <Trash2 className="w-4 h-4"/>
                 </Button>
@@ -77,6 +77,7 @@ export function TaskItem({task, onTaskChanged, onTaskRemoved}: {
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-primary"
+                onClick={() => onToggleBookmark(task.id)}
             >
                 <Bookmark className="w-4 h-4"/>
             </Button>

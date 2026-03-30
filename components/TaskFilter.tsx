@@ -10,11 +10,15 @@ import {
 } from "./ui/dropdown-menu";
 import {TASK_SORTING_LABEL, type TaskSorting} from "../features/ui/models/TaskSorting";
 
-export function TaskFilter({currentSorting, sortingList, onSortingChanged}: {
-    currentSorting: TaskSorting,
-    sortingList: TaskSorting[],
-    onSortingChanged: (sorting: TaskSorting) => void
-}) {
+export interface TaskFilterProps {
+    sorting: {
+        current: TaskSorting;
+        options: TaskSorting[];
+    };
+    onSortingChanged: (sorting: TaskSorting) => void;
+}
+
+export function TaskFilter({sorting, onSortingChanged}: TaskFilterProps) {
     return (
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -36,14 +40,14 @@ export function TaskFilter({currentSorting, sortingList, onSortingChanged}: {
                             size="sm"
                             className="gap-2 text-muted-foreground font-medium hover:text-foreground"
                     >
-                        <SortAsc className="w-4 h-4"/>{TASK_SORTING_LABEL[currentSorting]}<ChevronRight
+                        <SortAsc className="w-4 h-4"/>{TASK_SORTING_LABEL[sorting.current]}<ChevronRight
                         className="w-3.5 h-3.5 rotate-90"/>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                    {sortingList.map((sorting) =>
-                        <DropdownMenuItem key={sorting} onClick={() => onSortingChanged(sorting)}>
-                            {TASK_SORTING_LABEL[sorting]}
+                    {sorting.options.map((option) =>
+                        <DropdownMenuItem key={option} onClick={() => onSortingChanged(option)}>
+                            {TASK_SORTING_LABEL[option]}
                         </DropdownMenuItem>
                     )}
                 </DropdownMenuContent>

@@ -12,9 +12,7 @@ import {
     Trash2,
     Trash2Icon
 } from "lucide-react";
-import type {Tag} from "../features/ui/models/Tag";
 import type {Folder} from "../features/ui/models/Folder";
-import type {Task} from "../features/ui/models/Task";
 import {useState} from "react";
 import {toast} from "sonner";
 import {Button} from "./ui/button";
@@ -35,13 +33,11 @@ import {
 import {FolderCreateModal} from "./FolderCreateModal";
 import {ScrollArea} from "./ui/scroll-area";
 import {Badge} from "./ui/badge";
+import type {SidebarActions, SidebarView} from "../features/hooks/useTaskManagerView";
 
 type SideBarProps = {
-    folders: Folder[],
-    tags: Tag[],
-    tasks: Task[],
-    onFolderCreated: (title: string) => void,
-    onFolderDeleteButtonClick: (folder: Folder) => void,
+    view: SidebarView;
+    actions: SidebarActions;
 };
 
 type SmartViewButtonProps = {
@@ -164,14 +160,14 @@ function FolderDeleteAlertDialog({open, folder, onOpenChange, onConfirm}: {
     );
 }
 
-export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteButtonClick}: SideBarProps) {
+export function SideBar({view, actions}: SideBarProps) {
     const [isFolderCreateModalOpen, setFolderCreateModalOpen] = useState(false);
     const [isFolderDeleteModalOpen, setIsFolderDeleteModalOpen] = useState(false);
     const [selectedFolderForDelete, setSelectedFolderForDelete] = useState<Folder | null>(null);
 
     const handleSubmit = (input: string) => {
         setFolderCreateModalOpen(false);
-        onFolderCreated(input)
+        actions.createFolder(input)
     }
 
     const handleFolderDeleteButtonClick = (folder: Folder) => {
@@ -191,7 +187,7 @@ export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteBu
                     }
                 }}
                 onConfirm={(folder) => {
-                    onFolderDeleteButtonClick(folder);
+                    actions.removeFolder(folder);
                     setSelectedFolderForDelete(null);
                 }}
             />
@@ -207,7 +203,7 @@ export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteBu
                 <nav className="space-y-7">
                     <section className="space-y-1">
                         <SectionTitle title="Smart Views" className="px-2 mb-2"/>
-                        <SmartViewButton icon={LayoutGrid} label="전체 할 일" count={tasks.length} active/>
+                        <SmartViewButton icon={LayoutGrid} label="전체 할 일" count={view.taskCount} active/>
                         <SmartViewButton icon={Clock} label="오늘 마감 (미구현)"/>
                         <SmartViewButton icon={Bookmark} label="중요 (미구현)"/>
                     </section>
@@ -229,7 +225,7 @@ export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteBu
                         </div>
                         <ScrollArea className="h-55">
                             <div className="space-y-1">
-                                {folders.map((folder) => (
+                                {view.folders.map((folder) => (
                                     <FolderRow
                                         key={folder.id}
                                         folder={folder}
@@ -243,7 +239,7 @@ export function SideBar({folders, tags, tasks, onFolderCreated, onFolderDeleteBu
                     <section className="space-y-3">
                         <SectionTitle title="Quick Tags" className="px-2"/>
                         <div className="flex flex-wrap gap-1.5 px-2">
-                            {tags.map((tag) => (
+                            {view.tags.map((tag) => (
                                 <Badge
                                     variant="outline"
                                     key={tag.id}

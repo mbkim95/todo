@@ -4,12 +4,16 @@ import {Plus} from "lucide-react";
 import {TaskFilter} from "./TaskFilter";
 import type {TaskSorting} from "../features/ui/models/TaskSorting";
 
-export function Header({currentSorting, sortingList, onSortingChanged, onCreateClick}: {
-    currentSorting: TaskSorting,
-    sortingList: TaskSorting[],
-    onSortingChanged: (sorting: TaskSorting) => void,
-    onCreateClick: () => void
-}) {
+export interface HeaderProps {
+    sorting: {
+        current: TaskSorting;
+        options: TaskSorting[];
+    };
+    onSortingChanged: (sorting: TaskSorting) => void;
+    onCreateClick: () => void;
+}
+
+export function Header({sorting, onSortingChanged, onCreateClick}: HeaderProps) {
     return (
         <header className="flex flex-col gap-5 border-b bg-card px-8 py-5">
             <div className="flex items-center justify-center-safe gap-8">
@@ -21,8 +25,7 @@ export function Header({currentSorting, sortingList, onSortingChanged, onCreateC
                 </Button>
             </div>
             <TaskFilter
-                currentSorting={currentSorting}
-                sortingList={sortingList}
+                sorting={sorting}
                 onSortingChanged={onSortingChanged}
             />
         </header>

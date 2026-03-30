@@ -1,10 +1,11 @@
 import type {FolderEntity} from "../domain/entities/FolderEntity";
 import {STORAGE_KEY, StorageState} from "./schema";
-import {generateUUID} from "../hooks/utils";
 
-function createDefaultState(): StorageState {
+const DEFAULT_FOLDER_ID = "default-folder";
+
+export function createDefaultState(): StorageState {
     const defaultFolder: FolderEntity = {
-        id: generateUUID(),
+        id: DEFAULT_FOLDER_ID,
         title: '기본',
         taskIds: [],
         canRemove: false,

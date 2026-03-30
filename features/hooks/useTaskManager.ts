@@ -1,13 +1,13 @@
 'use client'
 
-import {useEffect, useMemo, useReducer} from "react";
+import {useEffect, useMemo, useReducer, useRef} from "react";
 import type {Task} from "../ui/models/Task";
 import type {TaskEntity} from "../domain/entities/TaskEntity";
 import type {Priority} from "../domain/entities/Priority";
 import type {FolderEntity} from "../domain/entities/FolderEntity";
 import type {StorageState} from "../storage/schema";
 import {formatDateText, generateUUID} from "./utils";
-import {loadState, saveState} from "../storage/stateStorage";
+import {createDefaultState, loadState, saveState} from "../storage/stateStorage";
 import {folderSelectors} from "../domain/selector/folderSelectors";
 import {tagSelectors} from "../domain/selector/tagSelectors";
 import {toTask} from "../domain/mapper/taskViewMapper";
@@ -23,6 +23,7 @@ export interface CreateTaskInput {
 type State = StorageState
 
 type Action =
+    | { type: 'hydrate'; state: State }
     | { type: 'add_task'; input: CreateTaskInput }
     | { type: 'update_task'; task: Task }
     | { type: 'remove_task'; taskId: string }
@@ -31,6 +32,8 @@ type Action =
 
 function reducer(state: State, action: Action): State {
     switch (action.type) {
+        case 'hydrate':
+            return action.state;
         case 'add_task': {
             const title = action.input.title.trim();
             if (!title) return state;
@@ -139,12 +142,21 @@ function reducer(state: State, action: Action): State {
 }
 
 export function useTaskManager() {
-    // TODO: 초기 렌더에서 storage를 읽지 않고 useEffect에서 localStorage 값을 hydrate하도록 수정 필요
-    const [state, dispatch] = useReducer(reducer, undefined, loadState);
+    const [state, dispatch] = useReducer(reducer, undefined, createDefaultState);
+    const hasHydratedRef = useRef(false);
 
     useEffect(() => {
+        if (!hasHydratedRef.current) {
+            return;
+        }
+
         saveState(state)
     }, [state]);
+
+    useEffect(() => {
+        dispatch({type: 'hydrate', state: loadState()});
+        hasHydratedRef.current = true;
+    }, []);
 
     const folders = useMemo(() =>
             folderSelectors(state.folders, state.tasks),

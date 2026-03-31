@@ -6,7 +6,6 @@ import {
     Clock,
     Edit2,
     FolderPlus,
-    LayoutGrid,
     type LucideIcon,
     MoreHorizontal,
     Trash2,
@@ -73,10 +72,26 @@ function SmartViewButton({icon: Icon, label, count, active = false}: SmartViewBu
     );
 }
 
-function FolderRow({folder, onDeleteButtonClick}: { folder: Folder, onDeleteButtonClick: (folder: Folder) => void }) {
+function FolderRow({
+                       folder,
+                       active = false,
+                       onClick,
+                       onDeleteButtonClick
+                   }: {
+    folder: Folder,
+    active?: boolean,
+    onClick: () => void
+    onDeleteButtonClick: (folder: Folder) => void
+}) {
     return (
         <div
-            className="group flex h-9 w-full cursor-pointer items-center justify-between rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+            className={`group flex h-9 w-full cursor-pointer items-center justify-between rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                active
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
+            }`}
+            onClick={onClick}
+        >
             <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-primary/60"/>
                 <span>{folder.title}</span>
@@ -86,8 +101,12 @@ function FolderRow({folder, onDeleteButtonClick}: { folder: Folder, onDeleteButt
                 <span className="px-1 text-xs tabular-nums">{folder.taskCount}</span>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon"
-                                className="h-7 w-7 opacity-0 transition-opacity group-hover:opacity-100">
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 opacity-0 transition-opacity group-hover:opacity-100"
+                            onClick={(event) => event.stopPropagation()}
+                        >
                             <MoreHorizontal className="w-3.5 h-3.5"/>
                         </Button>
                     </DropdownMenuTrigger>
@@ -101,18 +120,22 @@ function FolderRow({folder, onDeleteButtonClick}: { folder: Folder, onDeleteButt
                                 <DropdownMenuSeparator/>
                                 <DropdownMenuItem
                                     className="gap-2 text-destructive focus:text-destructive"
-                                    onClick={() => onDeleteButtonClick(folder)}
+                                    onClick={(event) => {
+                                        event.stopPropagation()
+                                        onDeleteButtonClick(folder)
+                                    }}
                                 >
                                     <Trash2 className="w-3.5 h-3.5"/>
                                     삭제
                                 </DropdownMenuItem>
                             </>
                         )}
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
+                </DropdownMenuContent>
+            </DropdownMenu>
         </div>
-    );
+</div>
+)
+    ;
 }
 
 function FolderDeleteAlertDialog({open, folder, onOpenChange, onConfirm}: {
@@ -177,8 +200,8 @@ export function SideBar({view, actions}: SideBarProps) {
 
     const totalFolder: Folder = {
         id: 'total-folder',
-        title: '전체',
-        taskCount: view.folders.reduce((prev, current) => prev + current.taskCount, 0),
+        title: '전체 할 일',
+        taskCount: view.taskCount,
         canRemove: false,
     };
 
@@ -208,16 +231,9 @@ export function SideBar({view, actions}: SideBarProps) {
                 </div>
 
                 <nav className="space-y-7">
-                    <section className="space-y-1">
-                        <SectionTitle title="Smart Views" className="px-2 mb-2"/>
-                        <SmartViewButton icon={LayoutGrid} label="전체 할 일" count={view.taskCount} active/>
-                        <SmartViewButton icon={Clock} label="오늘 마감 (미구현)"/>
-                        <SmartViewButton icon={Bookmark} label="중요 (미구현)"/>
-                    </section>
-
                     <section className="space-y-2">
                         <div className="flex items-center justify-between px-2">
-                            <SectionTitle title="Folders"/>
+                            <SectionTitle title="Views"/>
                             <Button variant="ghost" size="icon" className="h-6 w-6"
                                     onClick={() => setFolderCreateModalOpen(true)}>
                                 <FolderPlus className="w-4 h-4 text-muted-foreground"/>
@@ -232,20 +248,29 @@ export function SideBar({view, actions}: SideBarProps) {
                         </div>
                         <ScrollArea className="h-55">
                             <div className="space-y-1">
-                                {
-                                    <div>
-                                        <FolderRow folder={totalFolder} onDeleteButtonClick={() => {
-                                        }}/>
-                                        {view.folders.map((folder) => (
-                                            <FolderRow
-                                                key={folder.id}
-                                                folder={folder}
-                                                onDeleteButtonClick={handleFolderDeleteButtonClick}
-                                            />))}
-                                    </div>
-                                }
+                                <FolderRow
+                                    folder={totalFolder}
+                                    active={view.selectedFolderId === null}
+                                    onClick={() => actions.selectFolder(null)}
+                                    onDeleteButtonClick={() => {
+                                    }}
+                                />
+                                {view.folders.map((folder) => (
+                                    <FolderRow
+                                        key={folder.id}
+                                        folder={folder}
+                                        active={view.selectedFolderId === folder.id}
+                                        onClick={() => actions.selectFolder(folder.id)}
+                                        onDeleteButtonClick={handleFolderDeleteButtonClick}
+                                    />))}
                             </div>
                         </ScrollArea>
+                    </section>
+
+                    <section className="space-y-1">
+                        <SectionTitle title="Smart Views" className="px-2 mb-2"/>
+                        <SmartViewButton icon={Clock} label="오늘 마감 (미구현)"/>
+                        <SmartViewButton icon={Bookmark} label="중요 (미구현)"/>
                     </section>
 
                     <section className="space-y-3">

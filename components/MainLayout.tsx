@@ -33,7 +33,7 @@ export function MainLayout({view, actions}: MainLayoutProps) {
             <ScrollArea className="flex-1">
                 <div className="mx-auto p-8 space-y-4">
                     <h2 className="mb-6 flex items-center gap-2 text-lg font-bold">
-                        전체 할 일
+                        {view.title}
                         <Badge variant="secondary" className="font-bold">{view.tasks.length}</Badge>
                     </h2>
 

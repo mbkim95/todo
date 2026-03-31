@@ -21,6 +21,7 @@ export function toTask(
         isDone: entity.isDone,
         priority: entity.priority,
         priorityLabel: PRIORITY_LABEL[entity.priority],
+        folderId: entity.folderId,
         folderTitle: folderTitle,
         tagTitles: tagTitles,
         dueDate: new Date(entity.dueDate).valueOf(),

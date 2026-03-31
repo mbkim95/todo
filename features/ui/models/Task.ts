@@ -6,6 +6,7 @@ export interface Task {
     isDone: boolean,
     priority: Priority;
     priorityLabel: string;
+    folderId: string;
     folderTitle: string;
     tagTitles: string[];
     dueDate: number,

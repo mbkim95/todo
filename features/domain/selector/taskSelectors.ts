@@ -20,6 +20,7 @@ export function taskSelectors(
         isDone: task.isDone,
         priority: task.priority,
         priorityLabel: PRIORITY_LABEL[task.priority],
+        folderId: task.folderId,
         folderTitle: folderById[task.folderId]?.title ?? "미분류",
         tagTitles: task.tagIds.map((id) => tagById[id]?.title),
         dueDate: new Date(task.dueDate).valueOf(),

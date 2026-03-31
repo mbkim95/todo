@@ -175,6 +175,13 @@ export function SideBar({view, actions}: SideBarProps) {
         setIsFolderDeleteModalOpen(true);
     }
 
+    const totalFolder: Folder = {
+        id: 'total-folder',
+        title: '전체',
+        taskCount: view.folders.reduce((prev, current) => prev + current.taskCount, 0),
+        canRemove: false,
+    };
+
     return (
         <aside className="w-72 border-r bg-card shadow-sm">
             <FolderDeleteAlertDialog
@@ -225,12 +232,17 @@ export function SideBar({view, actions}: SideBarProps) {
                         </div>
                         <ScrollArea className="h-55">
                             <div className="space-y-1">
-                                {view.folders.map((folder) => (
-                                    <FolderRow
-                                        key={folder.id}
-                                        folder={folder}
-                                        onDeleteButtonClick={handleFolderDeleteButtonClick}
-                                    />))
+                                {
+                                    <div>
+                                        <FolderRow folder={totalFolder} onDeleteButtonClick={() => {
+                                        }}/>
+                                        {view.folders.map((folder) => (
+                                            <FolderRow
+                                                key={folder.id}
+                                                folder={folder}
+                                                onDeleteButtonClick={handleFolderDeleteButtonClick}
+                                            />))}
+                                    </div>
                                 }
                             </div>
                         </ScrollArea>

@@ -3,6 +3,8 @@ import {Button} from "./ui/button";
 import {Plus} from "lucide-react";
 import {TaskFilter} from "./TaskFilter";
 import type {TaskSorting} from "../features/ui/models/TaskSorting";
+import {useState} from "react";
+import * as sea from "node:sea";
 
 export interface HeaderProps {
     sorting: {
@@ -11,13 +13,15 @@ export interface HeaderProps {
     };
     onSortingChanged: (sorting: TaskSorting) => void;
     onCreateClick: () => void;
+    searchQuery: string;
+    onSearchQueryChanged: (query: string) => void;
 }
 
-export function Header({sorting, onSortingChanged, onCreateClick}: HeaderProps) {
+export function Header({sorting, onSortingChanged, onCreateClick, searchQuery, onSearchQueryChanged}: HeaderProps) {
     return (
         <header className="flex flex-col gap-5 border-b bg-card px-8 py-5">
             <div className="flex items-center justify-center-safe gap-8">
-                <SearchBar/>
+                <SearchBar query={searchQuery} onQueryChanged={onSearchQueryChanged}/>
                 <Button
                     onClick={onCreateClick}
                     className="h-11 px-6 rounded-xl font-bold gap-2 shadow-sm transition-transform active:scale-95">

@@ -15,6 +15,7 @@ type MainLayoutProps = {
 
 export function MainLayout({view, actions}: MainLayoutProps) {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
 
     return (
         <main className="flex-1 flex flex-col bg-background/50">
@@ -22,6 +23,8 @@ export function MainLayout({view, actions}: MainLayoutProps) {
                 sorting={view.sorting}
                 onSortingChanged={actions.changeSorting}
                 onCreateClick={() => setIsCreateOpen((prev) => !prev)}
+                searchQuery={searchQuery}
+                onSearchQueryChanged={setSearchQuery}
             />
 
             {isCreateOpen && <TaskCreateModal
@@ -37,7 +40,9 @@ export function MainLayout({view, actions}: MainLayoutProps) {
                         <Badge variant="secondary" className="font-bold">{view.tasks.length}</Badge>
                     </h2>
 
-                    {view.tasks.map((task) => (
+                    {view.tasks
+                        .filter((task) => task.title.includes(searchQuery))
+                        .map((task) => (
                         <TaskItem
                             key={task.id}
                             task={task}
